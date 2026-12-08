@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d"><meta name="description" content="Монголын түүхийг судлах интерактив 3D аялал. Мөнх хөх тэнгэр.">
+<title>МӨНХ ХӨХ ТЭНГЭР · Түүхэн аялал</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101b2d'/%3E%3Cpath d='M32 9L49 32 32 55 15 32Z' fill='none' stroke='%23d4af65' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d4af65'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Монголын тал нутгийн гурван хэмжээст орчин"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div id="loading" role="status"><span class="seal">◇</span><p>ТАЛ НУТАГ СЭРЖ БАЙНА</p><progress max="3" value="0" aria-label="Ачаалалтын үе шат"></progress><small>Түүхэн агуулгыг ачаалж байна…</small><p id="loading-fact"></p></div>
+<header id="masthead"><a class="brand" href="#" aria-label="Үндсэн цэс"><span class="brand-mark">◇</span> МӨНХ ХӨХ ТЭНГЭР</a><div class="mast-right"><span class="small-label">ТҮҮХЭЭР АЯЛАХУЙ</span><button class="icon-btn" id="sound-toggle" aria-label="Дууг асаах">♪</button><button class="icon-btn" data-action="settings" aria-label="Тохиргоо">⚙</button></div></header>
+<main id="home" hidden>
+<div class="home-copy"><div class="eyebrow"><span class="gold-line"></span> ИНТЕРАКТИВ ТҮҮХЭН АЯЛАЛ</div><h1>МӨНХ ХӨХ<br><span>ТЭНГЭР</span></h1><div class="title-rule"><span>◇</span></div><h2>Чингис хааны түүхэнд гүйцэтгэсэн үүрэг</h2><p class="home-desc">Монголын тал нутгаар аялж, Чингис хааны үеийн<br class="desktop-only"> үйл явдлыг судлан, түүхийн учрыг өөрөө нээгээрэй.</p><div class="hero-actions"><button class="btn primary large" data-action="start">Аяллаа эхлүүлэх <span>↗</span></button><button class="btn glass" data-action="resume" id="resume" hidden>Үргэлжлүүлэх →</button></div><button class="text-btn" data-action="presentation">▷ &nbsp; Танилцуулгын горим</button><div class="home-meta"><span>6 БҮЛЭГ</span><i></i><span>15–25 МИНУТ</span><i></i><span>БҮРТГЭЛ ШААРДАХГҮЙ</span></div></div>
+<div class="scene-label"><span class="scene-dot"></span><div>МОНГОЛЫН ӨНДӨРЛӨГ<small>XII–XIII зууны сэдэвчилсэн дүрслэл</small></div><span class="scene-coordinate">48° ХӨ · 109° ЗУ<small>Бүс нутгийн чиг баримжаа</small></span></div>
+<nav class="home-bottom" aria-label="Үндсэн цэс"><button data-action="chapters"><span>01</span> Бүлгүүд <b>↗</b></button><button data-action="journal"><span>02</span> Түүхэн тэмдэглэл <b>↗</b></button><button data-action="museum"><span>03</span> Түүхийн музей <b>↗</b></button><button data-action="sources"><span>04</span> Эх сурвалж <b>↗</b></button></nav>
+<div class="home-foot"><span>10-Р АНГИ · ТҮҮХИЙН СУРГАЛТ</span><span>Баримтыг судал. Учрыг ойлго. Түүхээ мэд.</span></div>
+</main>
+<section id="hud" hidden aria-label="Аяллын удирдлага">
+<div class="compass"><span>Б</span><span>· &nbsp; · &nbsp; ·</span><b id="compass-direction">Х</b><span>· &nbsp; · &nbsp; ·</span><span>З</span><small id="compass-distance"></small></div>
+<div class="objective"><span class="objective-label">ОДООГИЙН ЗОРИЛГО</span><span class="eyebrow" id="chapter-index"></span><h3 id="objective-title"></h3><p id="objective-task">Алтан замыг дагаж дараагийн байршилд очоорой.</p><div class="knowledge-bar"><span id="knowledge-fill"></span></div><small id="knowledge-count"></small><p id="objective-distance"></p></div>
+<div class="hud-tools"><button class="icon-btn" data-action="map" aria-label="Газрын зураг" title="Газрын зураг"><span aria-hidden="true">⌖</span><small>Зураг</small></button><button class="icon-btn" data-action="journal" aria-label="Түүхэн тэмдэглэл" title="Түүхэн тэмдэглэл"><span aria-hidden="true">▤</span><small>Тэмдэглэл</small></button><button class="icon-btn" data-action="pause" aria-label="Түр зогсоох" title="Түр зогсоох"><span aria-hidden="true">Ⅱ</span><small>Түр зогсоох</small></button></div>
+<button id="minimap-button" aria-label="Газрын зураг нээх" data-action="map"><canvas id="minimap" width="180" height="180"></canvas><small>ГАЗРЫН ЗУРАГ</small></button>
+<div id="destination-label" hidden></div><div id="edge-arrow" aria-hidden="true">◆<span>↑</span></div>
+<button class="btn glass museum-exit" data-action="exit-museum" hidden>← Тал нутаг руу буцах</button><div class="travel-controls"><button class="btn primary" data-action="travel" id="travel-button">Автоматаар очих →</button><button class="btn glass" data-action="skip" id="skip-button" hidden>Замыг алгасах</button><button class="btn primary" data-action="interact" id="interact-button" hidden>Ярилцах · E</button></div>
+<div class="desktop-controls"><kbd>W A S D</kbd> хөдлөх <kbd>Хулгана</kbd> харах <kbd>F</kbd> морь <kbd>G</kbd> зам <kbd>R</kbd> авто аялал</div>
+<div id="joystick" aria-label="Хөдөлгөөний удирдлага"><div></div></div><div id="mobile-actions"><button class="icon-btn" data-action="horse" aria-label="Мордох, буух">♞</button><button class="icon-btn" data-action="jump" aria-label="Үсрэх">↑</button></div>
+</section>
+<section id="presentation" hidden><div class="presentation-top"><span class="eyebrow">ТАНИЛЦУУЛГЫН ГОРИМ</span><button class="icon-btn" data-action="exit-presentation" aria-label="Танилцуулгыг хаах">×</button></div><div class="presentation-caption" id="presentation-caption-scroll" tabindex="0"><span id="presentation-period"></span><h2 id="presentation-title"></h2><p id="presentation-text"></p><div id="presentation-story"></div></div><div class="presentation-bottom"><div class="presentation-progress"><span></span></div><div><button class="icon-btn" data-action="prev-scene" aria-label="Өмнөх хэсэг">←</button><button class="icon-btn" data-action="pause-presentation" id="presentation-pause" aria-label="Түр зогсоох">Ⅱ</button><button class="icon-btn" data-action="next-scene" aria-label="Дараагийн хэсэг">→</button><span id="presentation-time"></span><button class="icon-btn" data-action="fullscreen" aria-label="Бүтэн дэлгэц">⛶</button></div></div></section>
+<div id="modal-layer" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><header class="modal-header"><div><span class="eyebrow" id="modal-kicker">ТҮҮХИЙГ НЭЭХҮЙ</span><h2 id="modal-title"></h2></div><button id="modal-close" class="icon-btn" aria-label="Хаах">×</button></header><div id="modal-body"></div></section></div>
+<div id="object-overlay" hidden><button class="btn glass" data-action="close-object">← Үзмэр рүү буцах</button><p>Чирж эргүүлэх · Хоёр хуруугаар ойртуулах<br><small>Сургалтын загвар — эх хувийн хуулбар биш</small></p></div>
+<aside id="tutorial" hidden aria-label="Анхны алхам"></aside>
+<aside id="navigation-help" hidden><p>Зам заалгах уу?</p><button class="btn primary" data-action="travel">Автоматаар очих</button><button class="btn" data-action="reset-position">Замдаа буцах</button></aside>
+<section id="benchmark-status" hidden><p>Гүйцэтгэлийн хэмжилт · <span id="benchmark-time">0 / 60 с</span></p><button class="btn" data-action="cancel-benchmark">Хэмжилтийг цуцлах</button></section>
+<dialog id="term-dialog" aria-label="Түүхэн нэр томьёоны тайлбар"></dialog>
+<aside id="update-notice" hidden><span>Тоглоомын шинэ хувилбар бэлэн боллоо.</span><button class="btn" data-action="apply-update">Хадгалаад шинэчлэх</button><button class="btn" data-action="later-update">Дараа</button></aside>
+<div id="toast" role="status" hidden></div><div id="fps" hidden></div>
+<noscript>Энэ тоглоомыг ашиглахын тулд хөтчийн JavaScript-ийг идэвхжүүлнэ үү.</noscript>
+<script type="module" src="./js/main.js"></script>
+</body></html>
