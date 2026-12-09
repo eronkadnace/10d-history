@@ -6,97 +6,79 @@
 // Profile locators use the named edition/source, as reported by the independent audit.
 // Audit-reported passages are not claimed as newly fetched or independently corroborated here.
 const sourceMetadata = {
-  'unesco-steppe': ['UNESCO', null, 'pending', [], 'redirected; requested chapter not retrieved'],
-  'sun-secret-history': ['Anonymous; translated and edited by Wei Kwei Sun', 1937, 'partial', ['sun-boorchi', 'sun-zelme', 'sun-kinship', 'sun-four', 'sun-judge', 'sun-adoption', 'sun-sorkhon', 'sun-guards'], 'OCR passages inspected; narrative matching is not independent corroboration'],
-  'uw-rubruck': ['William of Rubruck; translated by William Woodville Rockhill', 1900, 'partial', ['rubruck-life', 'rubruck-clothing', 'rubruck-music', 'rubruck-place'], '1900 translation; digital edition 2002; observer and period limitations'],
-  'bm-coin': ['British Museum', null, 'pending', [], 'HTTP 403; prior search snippets not independently retrieved'],
-  'bm-porcelain': ['British Museum', null, 'pending', [], 'HTTP 403; prior search snippets not independently retrieved'],
-  'uw-rubruck-map': ['University of Washington, Silk Road Seattle', null, 'partial', ['route-title'], 'Title and image link only; route image not inspected'],
-  'openstax14-1': ['OpenStax', null, 'partial', ['os-clans', 'os-allies', 'os-merit', 'os-naiman', 'os-geography'], 'Selected historical sections inspected; not endorsement of every textbook assertion'],
-  'openstax14-2': ['OpenStax', null, 'partial', ['os-writing', 'os-borte', 'os-generals', 'os-yelu', 'os-relay', 'os-war', 'os-exchange', 'os-succession', 'os-paiza'], 'Selected passages; Yassa clauses and city construction date not verified'],
-  'columbia-unity': ['Columbia University, Asia for Educators', null, 'partial', ['cu-unity'], 'Assembly, year and name supported; no title etymology adopted'],
-  'columbia-identity': ['Columbia University, Asia for Educators', null, 'partial', ['cu-identity'], 'Reorganization and intended loyalty only'],
-  'columbia-army': ['Columbia University, Asia for Educators', null, 'partial', ['cu-army'], 'Nominal hierarchy and tactics; not actual unit headcounts'],
-  'columbia-ogedei': ['Columbia University, Asia for Educators', null, 'partial', ['cu-ogedei'], 'Reign, capital and taxes; no explicit city construction year 1235'],
-  'columbia-pax': ['Columbia University, Asia for Educators', null, 'partial', ['cu-pax'], 'Relative trade safety; conflicts explicitly acknowledged'],
-  'columbia-balance': ['Columbia University, Asia for Educators', null, 'partial', ['cu-balance'], 'Interpretive balance; not a casualty estimate'],
-  'unesco-orkhon': ['UNESCO World Heritage Centre', null, 'pending', [], 'HTTP 403; no direct current verification'],
-  'britannica-karakorum': ['Encyclopaedia Britannica', null, 'pending', [], 'HTTP 403; no direct current verification'],
-  'altaica-stone': ['Monumenta Altaica; cited translation by Igor de Rachewiltz and Volker Rybatzki', null, 'partial', ['stone-reading'], 'Page year unknown; cited translation 2010 p.162; carving date remains uncertain'],
-  'anu-stone': ['Igor de Rachewiltz', 2018, 'partial', ['anu-stone', 'anu-administration'], 'Distinguishes event from erection date; see footnotes 4, 7 and 10'],
-  'sh-annotated': ['Anonymous; translated and annotated by Igor de Rachewiltz', null, 'partial', [], 'Section references reported by the independent HISTORICAL_AUDIT.md; not newly fetched in V3; chronicle attribution is not independent corroboration'],
-  'dictionary-boorchi': ['Монголын түүхийн тайлбар толь', null, 'partial', [], 'Independent continuation audit reports corroboration of parentage, horse episode and right-wing command; not newly fetched in V3'],
-  'dictionary-zelme': ['Монголын түүхийн тайлбар толь', null, 'partial', [], 'Independent continuation audit reports wound-care episode and 1206 appointment; not newly fetched in V3'],
-  'iranica-mongols': ['Encyclopaedia Iranica', null, 'partial', [], 'Independent continuation audit reports joint western expedition, relay and regional limits of stability; not newly fetched in V3'],
-  'bonn-karakorum': ['University of Bonn', null, 'partial', [], 'Independent audit identifies 1220 as a residence-site founding tradition, not completed urban construction; not newly fetched in V3'],
-  'antiquity-karakorum': ['Antiquity', null, 'partial', [], 'Independent audit cites Mapping Karakorum for location and the 1235 construction phase; not newly fetched in V3']
+  'unesco-steppe': ['UNESCO', null, 'pending', [], 'Чиглүүлэгдсэн; хүссэн бүлэг татагдаагүй'],
+  'sun-secret-history': ['Anonymous; translated and edited by Wei Kwei Sun', 1937, 'partial', ['sun-boorchi', 'sun-zelme', 'sun-kinship', 'sun-four', 'sun-judge', 'sun-adoption', 'sun-sorkhon', 'sun-guards'], 'OCR хэсгүүдийг шалгасан; өгүүлэмжийн нийцэл нь бие даасан нотолгоо биш'],
+  'bm-coin': ['British Museum', null, 'pending', [], 'HTTP 403; өмнөх хайлтын хэсгүүдийг бие даан татаж шалгаагүй'],
+  'bm-porcelain': ['British Museum', null, 'pending', [], 'HTTP 403; өмнөх хайлтын хэсгүүдийг бие даан татаж шалгаагүй'],
+  'openstax14-1': ['OpenStax', null, 'partial', ['os-clans', 'os-allies', 'os-merit', 'os-naiman', 'os-geography'], 'Сонгож авсан түүхэн хэсгүүдийг шалгасан; сурах бичгийн бүх өгүүлэмжийг баталгаажуулахгүй'],
+  'openstax14-2': ['OpenStax', null, 'partial', ['os-writing', 'os-borte', 'os-generals', 'os-yelu', 'os-relay', 'os-war', 'os-exchange', 'os-paiza'], 'Сонгож авсан хэсгүүд; Их засгийн заалт, хот байгуулалтын огноог баталгаажуулаагүй'],
+  'columbia-unity': ['Columbia University, Asia for Educators', null, 'partial', ['cu-unity'], 'Хуралдай, он, нэр дэмжигдсэн; цолын үгийн гарал батлаагүй'],
+  'columbia-identity': ['Columbia University, Asia for Educators', null, 'partial', ['cu-identity'], 'Дахин зохион байгуулалт ба зорьсон үнэнч байдал л'],
+  'columbia-army': ['Columbia University, Asia for Educators', null, 'partial', ['cu-army'], 'Нэрлэсэн шатлал, тактик; бодит нэгжийн тоо биш'],
+  'columbia-balance': ['Columbia University, Asia for Educators', null, 'partial', ['cu-balance'], 'Тэнцвэртэй тайлбар; хохирлын тооцоо биш'],
+  'unesco-orkhon': ['UNESCO World Heritage Centre', null, 'pending', [], 'HTTP 403; шууд баталгаажуулалт хийгээгүй'],
+  'britannica-karakorum': ['Encyclopaedia Britannica', null, 'pending', [], 'HTTP 403; шууд баталгаажуулалт хийгээгүй'],
+  'altaica-stone': ['Monumenta Altaica; cited translation by Igor de Rachewiltz and Volker Rybatzki', null, 'partial', ['stone-reading'], 'Хуудасны он тодорхойгүй; ишлэсэн орчуулга 2010, х.162; сийлсэн огноо маргаантай'],
+  'anu-stone': ['Igor de Rachewiltz', 2018, 'partial', ['anu-stone', 'anu-administration'], 'Үйл явдал ба чулуу босгосон огноог ялгана; зүүлт 4, 7, 10-г үзнэ үү'],
+  'sh-annotated': ['Anonymous; translated and annotated by Igor de Rachewiltz', null, 'partial', [], 'Зүйлийн дугаарыг бие даасан HISTORICAL_AUDIT.md мэдээлсэн; энэ удаа дахин татаагүй; сурвалжийн хамаарал нь бие даасан нотолгоо биш'],
+  'dictionary-boorchi': ['Монголын түүхийн тайлбар толь', null, 'partial', [], 'Үргэлжлүүлсэн аудит эцэг, адууны явдал, баруун гарын захиргааг тулгасан гэж мэдээлсэн; энэ удаа дахин татаагүй'],
+  'dictionary-zelme': ['Монголын түүхийн тайлбар толь', null, 'partial', [], 'Үргэлжлүүлсэн аудит шархадсан Тэмүжинд тусалсан явдал, 1206 оны томилгоог тулгасан гэж мэдээлсэн; энэ удаа дахин татаагүй'],
+  'iranica-mongols': ['Encyclopaedia Iranica', null, 'partial', [], 'Үргэлжлүүлсэн аудит Зэв, Сүбэдэйн хамтарсан баруун аян, өртөө, бүс нутгийн тогтвортой байдлын хэсгийг ашигласан; энэ удаа дахин татаагүй'],
+  'bonn-karakorum': ['University of Bonn', null, 'partial', [], 'Бие даасан аудит 1220 оныг өргөөний газрын үүслийн уламжлал гэж тайлбарлана; бүхэл хотын барилга биш; энэ удаа дахин татаагүй'],
 };
 const sourceClaimStatements = {
-  "os-clans": "Fluid membership; protection of herds and households; resource management.",
-  "os-allies": "Jamukha friendship then rivalry; Ong Khan/Kereit alliance and Borte rescue; eventual opposition.",
-  "os-merit": "Selection of highest commanders on merit/loyalty.",
-  "os-naiman": "1204 defeat and absorption of survivors; Naiman sheltered Jamukha and refugees.",
-  "os-geography": "Temujin family setting; named tribal regions as approximate educational context.",
-  "os-writing": "Page discusses kurultai, Uyghur-derived writing and records.",
-  "os-borte": "Borte’s civilian role; primary wife and mother of the four sons including Ogedei in succession narrative.",
-  "os-generals": "Trusted generals together crossing Georgia and Rus lands.",
-  "os-yelu": "Khitan official; Chinggis connection and taxation/recordkeeping under Ogedei.",
-  "os-relay": "Relay for communications, rest, horses and supplies; Ogedei expansion.",
-  "os-war": "Approximate caravan/emissary crisis; destruction of Herat, Merv and Nishapur.",
-  "os-exchange": "Discussion of exchange of goods, people and ideas alongside taxation and brutality.",
-  "os-succession": "Ogedei death 1241 and subsequent infighting; Mongke majority support 1251; Ariq Boke surrender 1264 and separate khanate administration.",
-  "os-paiza": "Rest and supply access for merchants carrying medallions.",
-  "cu-unity": "1206 assembly of nobility, title; same page explicitly identifies personal/birth name Temujin.",
-  "cu-identity": "Reorganization directed loyalty toward Chinggis rather than tribal leaders; opening mentions father’s death and mother maintaining family.",
-  "cu-army": "Decimal hierarchy, close loyalty of high commanders, horses and feigned withdrawal.",
-  "cu-ogedei": "Chinggis’s son/successor; Jin defeat 1234; Khara Khorum capital building; regular taxation and Muslim financial administrators; merchant support.",
-  "cu-pax": "Relative inter-state contact and trader safety with continued conflict.",
-  "cu-balance": "Balanced historical evaluation of exchange and violence.",
-  "rubruck-life": "Felt dwellings, seasonal grazing, carts and camp organization.",
-  "rubruck-clothing": "Saddles and felt saddle-cloths; silk/cotton and furs; wealth differences; east/south textile imports and Soldaia silk trade.",
-  "rubruck-music": "Music and unfamiliar instruments at celebrations.",
-  "rubruck-place": "Journey 1253–55 and Karakorum on the Orhon in editorial introduction.",
-  "route-title": "Title and journey date range only.",
-  "stone-reading": "Yisungge, Sartaul campaign gathering and 335 aldas; alternative readings listed.",
-  "anu-stone": "Yesunge as Qasar’s second son and Chinggis’s nephew; 335 aldas; event summer 1224; erection 1224–25 favored but c.1270 alternative discussed; Hermitage location.",
-  "anu-administration": "Uyghur-derived script; adjudicator Shigi Qutuqu adopted by Hoelun; records; later Chinqai and Yelu roles.",
-  "sun-boorchi": "Boorchi parentage, horse recovery and right-wing ten-thousand command as chronicle narrative; advice with Mukhali on p.144.",
-  "sun-zelme": "Jarchiutai’s son; early follower; cared for neck wound and fetched drink in narrative.",
-  "sun-kinship": "Jelme/Subutai sibling relationship in this edition.",
-  "sun-four": "Four heroes grouping; Mukhali/Boorchi advice and rewards in 1206 narrative.",
-  "sun-judge": "Adjudication and written judgments in reward narrative.",
-  "sun-adoption": "Adoption narrative and saving wounded Ogedei during Wang Khan battle.",
-  "sun-sorkhon": "Taichiut captivity, family hiding Temujin, Chilaun and Shenbai as sons.",
-  "sun-guards": "Personal guards, attendant corps and rotating duties; keshikten in edition."
+  "os-clans": "Гишүүнчлэл хөдөлгөөнтэй; мал сүрэг, өрх гэрээ хамгаалах; нөөцийг зохицуулах.",
+  "os-allies": "Жамухатай андлал, дараа нь өрсөлдөөн; Тоорил буюу Ван хантай холбоо, Бөртэг чөлөөлөх; эцэстээ эсрэг талд.",
+  "os-merit": "Дээд захирагчдыг чадвар, үнэнч байдлаар сонгох.",
+  "os-naiman": "1204 оны ялагдал, үлдсэн хүмүүсийг өөртөө нэгтгэх; Найман Жамуха болон дүрвэгсдийг түшиглэсэн.",
+  "os-geography": "Тэмүжиний гэр бүлийн орчин; аймгийн нэрлэсэн нутаг нь ойролцоо сургалтын хүрээ.",
+  "os-writing": "Хуралдай, уйгур бичгээс үүссэн монгол бичиг, тэмдэглэл хөтлөх тухай.",
+  "os-borte": "Бөртэгийн иргэний үүрэг; гол хатан, дөрвөн хүүгийн эх.",
+  "os-generals": "Итгэлтэй жанжид хамтран Гүрж, Оросын нутгийг туулсан.",
+  "os-yelu": "Кидан түшмэл; Чингис хаантай холбогдсон, захиргааны зөвлөгөө өгсөн.",
+  "os-relay": "Элч, мэдээ дамжуулах, амрах, морь сэлгэх, хангамж авах сүлжээ.",
+  "os-war": "Ойролцоогоор жин, элчийн хямрал; Херат, Мерв, Нишапурын сүйрэл.",
+  "os-exchange": "Бараа, хүмүүс, мэдлэг солилцох тухай хэлэлцүүлэг; дайн, харгислалтай хамт.",
+  "os-paiza": "Гэрэгэтэй худалдаачдад амрах, хангамж авах боломж.",
+  "cu-unity": "1206 оны ноёдын хуралдай, цол; мөн хуудсанд хувь хүний нэр Тэмүжин гэж тэмдэглэсэн.",
+  "cu-identity": "Дахин зохион байгуулалт үнэнч байдлыг аймгийн ноёдоос Чингис хаан руу чиглүүлэхэд зорьсон; эхэнд эцгийн үхэл, эх Өэлүн гэр бүлээ тэтгэсэн тухай дурдсан.",
+  "cu-army": "Аравтын шатлал, дээд захирагчдын үнэнч байдал, морь, хуурмаг ухралт.",
+  "cu-balance": "Солилцоо ба хүчирхийллийг тэнцвэртэй үнэлэх.",
+  "stone-reading": "Есүнгэ, Сартуулын аяны дараах цугларалт, 335 алд; өөр уншлагуудыг жагсаасан.",
+  "anu-stone": "Есүнгэ нь Хасарын хоёр дахь хүү, Чингис хааны ач дүү; 335 алд; үйл явдал 1224 оны зун; чулуу босгосон огноо 1224–1225 гэж илүүд үзсэн ч ойролцоогоор 1270 оны хувилбар хэлэлцэгддэг; Эрмитажид хадгалагдаж байгаа.",
+  "anu-administration": "Уйгур бичгээс үүссэн бичиг; Өэлүний өсгөсөн шүүгч Шихихутуг; тэмдэглэл; хожим Чингай, Елюй нарын үүрэг.",
+  "sun-boorchi": "Боорчийн эцэг, адуу эргүүлсэн явдал, баруун гарын түмтийг захирах томилгоо — сурвалжийн өгүүлэмж; Мухулайтай хамт өгсөн зөвлөгөө, х.144.",
+  "sun-zelme": "Жарчиудайн хүү; эртний дагалдагч; хүзүүний шархыг асарч, уух зүйл авчирсан өгүүлэмж.",
+  "sun-kinship": "Энэ хэвлэлд Зэлмэ, Сүбэдэйн ах дүүгийн холбоо.",
+  "sun-four": "Дөрвөн баатрын бүлэг; 1206 оны өгүүлэмжид Мухулай, Боорчийн зөвлөгөө, шагнал.",
+  "sun-judge": "Шагналын өгүүлэмжид шүүн таслах, шийдвэрийг бичгээр тэмдэглэх.",
+  "sun-adoption": "Үрчлэлтийн өгүүлэмж; Ван ханы тулалдаанд шархадсан Өгэдэйг аварсан.",
+  "sun-sorkhon": "Тайчуудын олз, Тэмүжинийг нууж хамгаалсан гэр бүл, Чулуун, Шэнбай нар хөвгүүд.",
+  "sun-guards": "Шадар хамгаалагчид, ордны ээлжийн алба; энэ хэвлэлд хишигтэн."
 };
 export const sources = [
   { id: 'unesco-steppe', title: 'UNESCO — History of Civilizations of Central Asia, IV, Chinggis Khan and the Mongol State', url: 'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_IVa%20silk%20road_the%20mongols%20and%20their%20state%20in%20the%20twelfth%20to%20the%20thirteenth%20century.pdf#page=5', note: 'Тэмүжиний төрсөн оны тухай сурвалжууд зөрдөг. Бага насны үйл явдлыг Монголын нууц товчооны өгүүлэмж гэж тэмдэглэв.' },
   { id: 'sun-secret-history', title: 'Wei Kwei Sun — The Secret History of the Mongol Dynasty (1937), Aligarh University', url: 'https://archive.org/stream/in.ernet.dli.2015.69880/2015.69880.Secret-History-Of-The-Mongol-Dynasty_djvu.txt', note: 'Их сургуулийн хэвлэлийн орчуулгын OCR дахь II–III, VII, IX–X бүлгийн холбогдох өгүүлэмжийг шалгав. Хуучин орчуулга, OCR алдаатай тул шууд эшлэл, нарийн овог, зүйлийн дугаар ашиглаагүй. Нууц товчооны өгүүлэмжийг бие даан нотлогдсон үйл явдалтай адилтгахгүй; хэрэглэгчийн сурах бичиг биш.' },
-  { id: 'uw-rubruck', title: 'University of Washington, Silk Road Seattle — William of Rubruck (1253–1255)', url: 'https://depts.washington.edu/silkroad/texts/rubruck.html', note: 'Rockhill (1900) орчуулга, Jackson–Morgan (1990)-той тулгасан тайлбар. Yurts, Customs, Clothing хэсгийг ашиглав. Аялагчийн ажиглалт, шашин-соёлын өрөөсгөл байр суурийг ялгана; бүх өрх, бүх зууны нийтлэг дүрэм биш.' },
   { id: 'bm-coin', title: 'British Museum — шалгах каталогийн холбоос C_1967-0112-4', url: 'https://www.britishmuseum.org/collection/object/C_1967-0112-4', note: 'Энэ удаагийн шууд хүсэлт HTTP 403 буцаасан; каталогийн агуулгыг уншаагүй. Эдийн он, материал, гарал, захирагчтай холбоог баталгаажуулаагүй. Холбоос нь цааш шалгах лавлагаа болохоос тоглоомын зоосон загварыг уг бүртгэлийн эдтэй адилтгах нотолгоо биш.' },
   { id: 'bm-porcelain', title: 'British Museum — шалгах каталогийн холбоос A_Franks-1670', url: 'https://www.britishmuseum.org/collection/object/A_Franks-1670', note: 'Энэ удаагийн шууд хүсэлт HTTP 403 буцаасан; каталогийн агуулгыг уншаагүй. Эдийн он, материал, үйлдвэрлэсэн газар, тархалтыг баталгаажуулаагүй. Холбоос нь цааш шалгах лавлагаа; тоглоомын савны загварыг уг бүртгэлийн эдийн хуулбар гэж үзэхгүй.' },
-  { id: 'uw-rubruck-map', title: 'University of Washington — Rubruck’s Route (1253–1255)', url: 'https://depts.washington.edu/silkroad/maps/rubruck.html', note: 'Хуудасны гарчиг, замын зурагт холбосон холбоосыг шалгав. Зургийн нарийн цэг, масштабыг баталгаажуулаагүй; үзмэр нь аяллын бичвэртэй хамтатгасан сургалтын бүдүүвч, дундад зууны эх газрын зураг биш.' },
   { id: 'openstax14-1', title: 'OpenStax — Song China and the Steppe Peoples, 14.1', url: 'https://openstax.org/books/world-history-volume-1/pages/14-1-song-china-and-the-steppe-peoples', note: 'Овог, аймгийн холбоо, Тэмүжиний холбоотнууд, чадвар ба үнэнч байдлыг үнэлсэн зохион байгуулалт. Хожуу үеийн өгүүлэмжийг орчин үеийн баримттай адилтгахгүй.' },
-  { id: 'openstax14-2', title: 'OpenStax — Chinggis Khan and the Early Mongol Empire, 14.2', url: 'https://openstax.org/books/world-history-volume-1/pages/14-2-chinggis-khan-and-the-early-mongol-empire', note: '1206 оны хуралдай, Өгэдэйн засаглал, өртөө, татвар, худалдаа, байлдан дагуулалтын хор уршиг. Зарим тайлбар нь хэт ерөнхий тул болгоомжтой нэгтгэв; Их засгийн бүрэн эх хэмээн эшлээгүй.' },
+  { id: 'openstax14-2', title: 'OpenStax — Chinggis Khan and the Early Mongol Empire, 14.2', url: 'https://openstax.org/books/world-history-volume-1/pages/14-2-chinggis-khan-and-the-early-mongol-empire', note: '1206 оны хуралдай, бичгийн уламжлал, өртөө, худалдаа, байлдан дагуулалтын хор уршиг. Зарим тайлбар нь хэт ерөнхий тул болгоомжтой нэгтгэв; Их засгийн бүрэн эх хэмээн эшлээгүй.' },
   { id: 'columbia-unity', title: 'Columbia, Asia for Educators — Mongol Unity', url: 'https://afe.easia.columbia.edu/mongols/figures/figu_geng_unity.htm', note: '1206 оны нэгдэл ба Чингис хаан цол. Цолын үгийн гарал, утгыг эцэслэн тогтоосон мэт тайлбарлаагүй.' },
   { id: 'columbia-identity', title: 'Columbia — Tribal Group vs. Mongol Identity', url: 'https://afe.easia.columbia.edu/mongols/conquests/conquests_2a.htm', note: 'Аймгийн харьяаллаас давсан холбоо, хүмүүсийг шинэ нэгжүүдэд хуваарилсан тухай.' },
   { id: 'columbia-army', title: 'Columbia — Organization and Military Tactics', url: 'https://afe.easia.columbia.edu/mongols/conquests/conquests_2b.htm', note: 'Аравт, зуут, мянгат, түмтийн шатлал; морьт цэргийн хөдөлгөөн, хуурмаг ухралт.' },
-  { id: 'columbia-ogedei', title: 'Columbia — Ögödei', url: 'https://afe.easia.columbia.edu/mongols/figures/figu_ogo.htm', note: '1229–1241 оны засаглал, Хархорумын бүтээн байгуулалт, татварын тогтолцоо.' },
-  { id: 'columbia-pax', title: 'Columbia — Pax Mongolica', url: 'https://afe.easia.columbia.edu/mongols/history/history5.htm', note: 'Худалдаа, аяллын харьцангуй аюулгүй байдал; ханлигуудын зөрчил бүрэн арилсан гэсэн үг биш.' },
   { id: 'columbia-balance', title: 'Columbia — The Mongols’ Mark on Global History', url: 'https://afe.easia.columbia.edu/mongols/history/history.htm', note: 'Соёлын солилцоог үнэлэхдээ дайны харгислал, сүйрлийг орхигдуулахгүй байх зарчим. Өгсөн үндсэн хаяг зөвхөн шилжүүлэг буцаасан тул энэ дэд хуудсыг уншив.' },
   { id: 'unesco-orkhon', title: 'UNESCO — Orkhon Valley Cultural Landscape', url: 'https://whc.unesco.org/en/list/1081/', note: 'Орхоны хөндийн соёлын дурсгалт газрын албан бүртгэл. Шууд таталт 403 буцаасан; хайлтын бүртгэлийн тайлбараар байршлыг тулгав. Бүрэн нэр дэвшүүлсэн материалыг уншсан гэж үзэхгүй.' },
-  { id: 'britannica-karakorum', title: 'Encyclopaedia Britannica — Karakorum', url: 'https://www.britannica.com/place/Karakorum', note: 'Өмнөх хүсэлтэд бүтэн хуудас HTTP 403 буцаасан; хайлтын хэсгийг бүрэн эхийн нотолгоо гэж үзэхгүй. 1220 оны өргөөний газрын уламжлалыг Bonn, 1235 оноос эхэлсэн хот байгуулалтыг Mapping Karakorum гэсэн нэмэлт лавлагаатай ялгав. Эдгээрийг бие даасан аудит шалгасан; энэ удаа дахин татаж уншаагүй.' },
+  { id: 'britannica-karakorum', title: 'Encyclopaedia Britannica — Karakorum', url: 'https://www.britannica.com/place/Karakorum', note: 'Өмнөх хүсэлтэд бүтэн хуудас HTTP 403 буцаасан; хайлтын хэсгийг бүрэн эхийн нотолгоо гэж үзэхгүй. 1220 оны өргөөний газрын уламжлалыг Bonn-ы тайлбартай тулгав. Эдгээрийг бие даасан аудит шалгасан; энэ удаа дахин татаж уншаагүй.' },
   { id: 'altaica-stone', title: 'Monumenta Altaica — Stone of Genghis Khan', url: 'https://altaica.ru/monuments/e_chinggisin_chuluu.html', note: 'Бичээсийн галиг, уншлагын маргаан, Есүнгэний 335 алд харвалтын түгээмэл уншлага. Өмнөх аудит тус хуудсан дахь 2010 оны орчуулгыг ашигласан. Харвааны үйл явдлыг ойролцоогоор 1224 онд хамааруулах тайлбар, бичээс сийлж чулуу босгосон маргаантай огноог ялгана; 1224–1225 бол санал болгосон огноо болохоос баттай тогтоосон он биш. Олдсон он, алд нэгжийн яг метрийн хөрвүүлэлтийг тогтоогоогүй.' },
   { id: 'anu-stone', title: 'Igor de Rachewiltz — Sino-Mongolica Remota, East Asian History 42 (2018)', url: 'https://eah.anu.edu.au/42/rachewiltz-sino-mongolica-remota/index.html', note: 'Есүнгэний 335 алд харвалт, Хасарын хүүгийн холбоо; үйл явдлын он ба чулуу босгож бичсэн оныг ялгана. Судлаач харвааг 1224 онд хамааруулж, чулуу босгосон огноонд 1224–1225 оныг илүүд үзсэн ч хожуу огнооны хувилбарыг хэлэлцдэг. Эцэслэн тогтсон он гэж үзэхгүй.' },
   { id: 'sh-annotated', title: 'Igor de Rachewiltz — The Secret History of the Mongols, shorter annotated edition', url: 'https://origin.web.fordham.edu/halsall/basis/The%20Secret%20History%20of%20the%20Mongols_%20A%20Mongolian%20Epic%20Chronicle%20of.pdf', note: 'Бие даасан HISTORICAL_AUDIT.md-д заасан зүйлийн дугааруудыг хүний танилцуулгад ашиглав. Энэ удаа PDF-ийг дахин татаж шалгаагүй. Зүйлийн дугаар нь энэ хэвлэлд хамаарна; Sun-ы OCR-ийн хуудастай адилтгахгүй. Сурвалжид өгүүлсэн нь үйл явдлын бүх дэлгэрэнгүй бие даан нотлогдсон гэсэн үг биш.' },
   { id: 'dictionary-boorchi', title: 'Монголын түүхийн тайлбар толь — Боорчи', url: 'https://mongoltoli.mn/history/h/480', note: 'Бие даасан үргэлжлүүлсэн аудит Наху баян, адуу эргүүлсэн явдал, баруун гарын захиргааны тухай мэдээллийг тулгасан. Энд зөвхөн тэдгээр мэдээг ишлэв; овгийн бусад мэдээллийг шалгасан гэж үзэхгүй.' },
   { id: 'dictionary-zelme', title: 'Монголын түүхийн тайлбар толь — Зэлмэ', url: 'https://www.mongoltoli.mn/history/h/434', note: 'Бие даасан үргэлжлүүлсэн аудит шархадсан Тэмүжинд тусалсан өгүүлэмж, 1206 оны томилгоог тулгасан. Энэ удаа дахин нээж шалгаагүй; овог, албан цолын бүх нарийвчлалыг батлахгүй.' },
   { id: 'iranica-mongols', title: 'Encyclopaedia Iranica — Mongols i. The People', url: 'https://www.iranicaonline.org/articles/mongols-index/mongols-i-the-people/', note: 'Бие даасан аудит Зэв, Сүбэдэйн хамтарсан баруун аян, өртөөний хангамж, бүс нутгаар ялгаатай тогтвортой байдлын тухай хэсгүүдийг ашигласан. Энд аудитын дүгнэлтэд түшиглэв; бүтэн өгүүллийг шинээр уншсан гэж үзэхгүй.' },
-  { id: 'bonn-karakorum', title: 'University of Bonn — Karakorum expedition', url: 'https://www.iak.uni-bonn.de/de/institut/abteilungen/vor-und-fruehgeschichtliche-archaeologie/projekte-1/karakorum', note: 'Бие даасан аудитын дагуу 1220 оныг Чингис хааны өргөөний газартай холбосон үүслийн уламжлал гэж тайлбарлана. Бүхэл хот тэр онд баригдсан гэх нотолгоо биш; энэ удаа дахин татаж шалгаагүй.' },
-  { id: 'antiquity-karakorum', title: 'Antiquity — Mapping Karakorum, the capital of the Mongol Empire', url: 'https://www.cambridge.org/core/journals/antiquity/article/mapping-karakorum-the-capital-of-the-mongol-empire/6E86EC9807E3354074D101D1AA15056F', note: 'Бие даасан аудит Хархорумын Орхоны хөндийн байршил, Өгэдэйн үеийн 1235 оноос эхэлсэн бүтээн байгуулалтад энэ судалгааг ишилсэн. Тоглоомын хотын геометр нь уг малтлага, зураглалын хуулбар биш; энэ удаа өгүүллийг дахин татаж шалгаагүй.' }
+  { id: 'bonn-karakorum', title: 'University of Bonn — Karakorum expedition', url: 'https://www.iak.uni-bonn.de/de/institut/abteilungen/vor-und-fruehgeschichtliche-archaeologie/projekte-1/karakorum', note: 'Бие даасан аудитын дагуу 1220 оныг Чингис хааны өргөөний газартай холбосон үүслийн уламжлал гэж тайлбарлана. Бүхэл хот тэр онд баригдсан гэх нотолгоо биш; энэ удаа дахин татаж шалгаагүй.' }
 ].map(source => {
   const [author, year, status, evidenceIds, caveat] = sourceMetadata[source.id];
-  const reportedByAudit = ['sh-annotated', 'dictionary-boorchi', 'dictionary-zelme', 'iranica-mongols', 'bonn-karakorum', 'antiquity-karakorum'].includes(source.id);
+  const reportedByAudit = ['sh-annotated', 'dictionary-boorchi', 'dictionary-zelme', 'iranica-mongols', 'bonn-karakorum'].includes(source.id);
   const retriedCatalog = ['bm-coin', 'bm-porcelain'].includes(source.id);
   return { ...source, author, year, claims: evidenceIds.map(evidenceId => ({ evidenceId, statement: sourceClaimStatements[evidenceId], status: 'partial' })), verification: { status, accessedOn: reportedByAudit ? null : '2026-12-08', caveat, audit: reportedByAudit || retriedCatalog ? 'tests/v3-content-audit.json' : 'tests/source-audit.json', ...(reportedByAudit ? { basis: 'independent-audit-report; not fetched in V3' } : {}) } };
 });
@@ -123,7 +105,7 @@ export const chapters = [
       { title: "Их Монгол Улс ба төрийн алба", text: "1206 онд Онон мөрний эхэнд хуралдсан ноёд Тэмүжинийг Чингис хаанд өргөмжлөв. Чингис хаан Шихихутугт хэргийг шүүн тасалж, шийдвэрийг бичиж тэмдэглэх үүрэг өгсөн тухай «Монголын нууц товчоо»-нд гардаг." },
       { title: 'Хуралдай ба хаан өргөмжлөл', text: '1206 онд Монголын ноёдын хуралдай Тэмүжиний манлайллыг бататгаж, түүнийг Чингис хаан хэмээн өргөмжилсөн. Энэ үйл явдлыг Их Монгол Улс байгуулагдсаны гол зааг гэж үздэг. Онон мөрний эх орчимтой холбон тайлбарладаг боловч тоглоомын талбай нь археологийн яг тогтоосон байршлын хуулбар биш юм.' },
       { title: 'Яагаад нийтлэг захиргаа хэрэгтэй болов?', text: 'Олон холбоог нэгтгэсний дараа зөвхөн ялалт хангалтгүй байв. Хэнд захирагдах, алба хэрхэн гүйцэтгэх, маргааныг яаж шийдэх тухай нийтлэг дэг хэрэгтэй болсон. Хуралдай нь эрх мэдлийг хүлээн зөвшөөрөх улс төрийн хэлбэр байлаа. Үүнийг өнөөгийн бүх нийтийн санал хураалттай адилтгавал тухайн үеийн нийгмийн ялгааг бүдгэрүүлнэ.' },
-      { title: 'Шинэ улсын ач холбогдол', text: 'Нэгдсэн захиргаа нь аймгийн ноёдод чиглэж байсан үнэнч байдлыг хаан болон нийтлэг улс руу татахыг зорьсон. Энэ нь дотоод зохион байгуулалт, цэрэг хөдөлгөх чадварыг нэмэгдүүлжээ. Гэвч бүх зөрчил үгүй болсонгүй. Монгол дахь төрийн нэгдэл, хожмын Евразийн эзэнт гүрний тэлэлтийг хооронд нь ялгаж ойлгох шаардлагатай.' }
+      { title: 'Шинэ улсын ач холбогдол', text: 'Нэгдсэн захиргаа нь аймгийн ноёдод чиглэж байсан үнэнч байдлыг хаан болон нийтлэг улс руу татахыг зорьсон. Энэ нь дотоод зохион байгуулалт, цэрэг хөдөлгөх чадварыг нэмэгдүүлжээ. Гэвч бүх зөрчил үгүй болсонгүй. Монгол дахь төрийн нэгдэл ба тэр үеийн дотоод зохион байгуулалтыг хооронд нь ялгаж ойлгох шаардлагатай.' }
     ],
     causes: "Олон аймаг нэгдсэнээр маргааныг шийдэж, шийдвэрээ бүртгэх хэрэгцээ нэмэгдэв.",
     consequences: "Чингис хаан төрийн албан үүргийг хуваарилж, шийдвэрийг бичгээр үлдээхэд анхаарчээ.",
@@ -135,7 +117,7 @@ export const chapters = [
     sections: [
       { title: "Зургаадай хэрхэн Зэв болсон бэ?", text: "Бэсүдийн Зургаадай урьд нь Тэмүжиний эсрэг тулалдаж явснаа нуулгүй хэлжээ. Чингис хаан түүний үнэнч шударга занг үнэлэн өршөөж, Зэв хэмээн нэрлэж албандаа авав. Зэв хожим түүний жанждын нэг болжээ." },
       { title: 'Чадвар ба итгэлцэл', text: 'Тэмүжин дагалдагчдынхаа чадвар, үйлчилсэн гавьяа, үнэнч байдлыг үнэлэн дэвшүүлэхийг чухалчилжээ. Өөр өөр холбооноос ирсэн хүмүүс нэг захиргаанд ажиллах боломж нэмэгдсэн. Гэвч энэ нь угсаа гарал, ураг төрлийн давуу эрх бүрэн арилсан гэсэн үг биш. Хааны гэр бүл, язгууртнууд улс төрийн онцгой байр сууриа хадгалсан.' },
-      { title: 'Төрийг олон хүн бүтээдэг', text: 'Нэгдэл, засаглалын түүхийг зөвхөн хаан, жанждын үйлсээр хязгаарлахгүй. Бөртэг ордон, өрхийн удирдлагын оролцогч гэж тайлбарлаж болох ч түүний улс төрийн шийдвэр бүрийг энэ багц нотлоогүй. Бичээч, орчуулагч, түшмэдийн ажил өргөн нутгийн захиргаанд хэрэгтэй байв. Елюй Чуцайн Өгэдэйн үеийн татвар, бүртгэлд оролцсон ажлыг захиргааны мэдлэгийн жишээ болгон авч үзнэ; бүх шинэчлэлийг ганц хүнд хамааруулахгүй.' },
+      { title: 'Төрийг олон хүн бүтээдэг', text: 'Нэгдэл, засаглалын түүхийг зөвхөн хаан, жанждын үйлсээр хязгаарлахгүй. Бөртэг ордон, өрхийн удирдлагын оролцогч гэж тайлбарлаж болох ч түүний улс төрийн шийдвэр бүрийг энэ багц нотлоогүй. Бичээч, орчуулагч, түшмэдийн ажил өргөн нутгийн захиргаанд хэрэгтэй байв. Кидан гаралтай Елюй Чуцай Чингис хааны хүрээлэлд орж, захиргааны зөвлөгөө өгсөн тухай тайлбарладаг; бүх шинэчлэлийг ганц хүнд хамааруулахгүй.' },
       { title: 'Эх сурвалж ба хүний дүр', text: 'Нэг хүнийг зөвхөн баатар эсвэл дайсан гэж дүрслэх нь түүхийг хэт хялбарчилна. Тоорил, Жамуха нарын харилцаа холбоотон байдлаас өрсөлдөөнд шилжсэн. Бичгийн сурвалжид хадгалагдсан дүр нь зохиогчийн байр суурийг агуулдаг. Иймээс хүний гарал, алба, хийсэн ажил, үр нөлөөг тус тусад нь асууж, баталгаагүй яриаг баримтаас ялгаарай.' }
     ],
     causes: "Нэгдсэн улсыг удирдахад итгэл даах, чадварлаг хүмүүс хэрэгтэй байв.",
@@ -156,30 +138,30 @@ export const chapters = [
     significance: "«Олноос олон, цөөнөөс цөөн гарз» хэмээх үгийг сурах бичигт цэргийн тооноос гадна ухаан, зориг чухал гэдгийг онцолсон хэмээн тайлбарлажээ."
   },
   {
-    id: 4, title: "Монголд үлдээсэн өв", period: '1206–1227 он · Хожмын өв', location: 'Орхоны хөндий, өнөөгийн Хархорин орчим', person: 'Чингис хаан, Өгэдэй хаан', activity: 'trade',
-    intro: "Чингис хааны ямар шийдвэрүүд Монголын төрийг бэхжүүлсэн бэ?",
+    id: 4, title: "Чингис хаан захиргаагаа бэхжүүлсэн нь", period: '1206–1227 он', location: 'Орхоны хөндий ба тал нутгийн өргөө; өнөөгийн Хархорин орчим', person: 'Чингис хаан, Шихихутуг, Боорчи, Мухулай', activity: 'trade',
+    intro: "Чингис хаан нэгдсэн төрөө ямар шийдвэрээр бэхжүүлсэн бэ?",
     sections: [
       { title: "Мянгатын зохион байгуулалт", text: "Чингис хаан өөр өөр аймгийн хүмүүсийг нэг мянгатад багтааж, захирагчдыг томилжээ. Ингэснээр хуучин овог, аймгийн хүрээнээс давсан захиргаа бэхэжсэн. Нэгэн төрд харьяалагдах болсон нь монголчуудын нэгдмэл ухамсар төлөвшихөд нөлөөлөв." },
-      { title: 'Хоёр он, хоёр өөр үе шат', text: 'Түүхэн уламжлалд Хархорумын эхлэлийг Чингис хаан 1220 онд Орхоны хөндийд өргөөний газар сонгосонтой холбодог. Харин Өгэдэй хааны үеийн, 1235 оноос эхэлсэн хотын бүтээн байгуулалтыг тусад нь ойлгоно. Иймээс 1220 онд бүх хэрэм, ордон, гудамж бүрэн баригдсан мэт дүрслэх нь буруу. Тоглоомын хот бол эдгээр үеийг тайлбарлах бүдүүвч загвар юм.' },
-      { title: 'Хотыг тэтгэх сүлжээ', text: 'Эзэнт гүрний захиргаанд мэдээ хүргэх, хүнс ба бараа нийлүүлэх, татвар хураах тогтолцоо шаардлагатай болжээ. Өгэдэй өртөөний сүлжээг өргөжүүлж, худалдаачид болон захиргааны мэргэжилтнүүдийг дэмжсэн. Хархорумыг дан ганц ордон гэж бус, төр, худалдаа, гар урлалын харилцааг холбосон төв гэж үзвэл нүүдлийн ба суурин амьдралын уялдаа тодорно.' },
-      { title: 'Орхоны хөндийн өв', text: 'Хархорумын туурь нь Орхоны хөндийн олон үеийн соёлын өвийн нэг хэсэг юм. Өнөөгийн харагдах бүх барилгыг XIII зуунд хамааруулж болохгүй. Түүхэн хотыг сэргээн дүрслэхдээ малтлагын баримт, бичгийн мэдээ, уран сайхны төсөөллийг ялгах ёстой. Тоглоомын өнгө, хэмжээ, үзмэрийн байрлал нь сургалтын зорилготой болохоос баталгаатай сэргээн босголт биш.' }
+      { title: 'Өргөөний газрын сонголт', text: 'Түүхэн уламжлалд Орхоны хөндийд өргөөний газар сонгосныг Чингис хаан, 1220 онтой холбодог. Энэ нь түүний өөрийн шийдвэртэй холбоотой уламжлалт тайлбар бөгөөд бүхэл хот тэр онд баригдсан гэсэн нотолгоо биш. Иймээс 1220 оныг «хотын бүтээн байгуулалт дууссан он» гэж дүрслэхгүй. Тоглоомын загвар нь өргөө, цугларалт, захиргааны төвийг тайлбарлах бүдүүвч юм.' },
+      { title: 'Бичиг, бүртгэл, шүүн таслалт', text: 'Нэгдсэн төрд шийдвэрийг хадгалж, маргааныг нийтлэг дэгээр шийдэх хэрэгцээ гарсан. «Монголын нууц товчоо»-нд Чингис хаан Шихихутугт хэргийг шүүн тасалж, шийдвэрийг бичгээр тэмдэглэх үүрэг өгсөн тухай өгүүлдэг. Уйгур бичгийн уламжлалд түшиглэсэн монгол бичиг нь төрийн тэмдэглэл хөтлөхөд чухал болсон. Элч, мэдээ дамжуулах буудлуудын сүлжээ холын аян, захиргааг холбоход хэрэгтэй байв.' },
+      { title: 'Тоглоомын загварын хязгаар', text: 'Орхоны хөндийн дурсгалт газар нь олон үеийн соёлын өвийг агуулдаг. Өнөөгийн харагдах бүх барилгыг Чингис хааны үед хамааруулж болохгүй. Түүхэн орчныг сэргээн дүрслэхдээ малтлагын баримт, бичгийн мэдээ, уран сайхны төсөөллийг ялгах ёстой. Тоглоомын өнгө, хэмжээ, үзмэрийн байрлал нь сургалтын зорилготой болохоос баталгаатай сэргээн босголт биш.' }
     ],
-    causes: "Нэгдсэн төрд нийтлэг захиргаа, төрийн хэрэг хөтлөх төв хэрэгтэй байв.",
-    consequences: "Чингис хааны өргөөний газрыг сонгосон гэх уламжлалыг 1220 онтой холбодог. Өгэдэй 1235 оноос Хархорум хотыг өргөжүүлжээ.",
-    significance: "Чингис хаан төрийн нэгдлийн суурийг тавьсан. Түүнийг 1227 онд нас барсны дараа залгамжлагчид нь энэ ажлыг үргэлжлүүлжээ."
+    causes: "Нэгдсэн төрд нийтлэг захиргаа, төрийн хэрэг хөтлөх төв, бичгийн бүртгэл хэрэгтэй байв.",
+    consequences: "Чингис хаан мянгатын захирагчдыг томилж, шүүн таслах, бүртгэх үүргийг хуваарилжээ. Орхоны хөндийд өргөөний газар сонгосон гэх уламжлалыг 1220 онтой холбодог.",
+    significance: "Чингис хаан төрийн нэгдлийн суурийг тавьж, захиргааны дэгийг өөрийн амьдралдаа тогтоосон. Тэрээр 1227 онд нас барсан."
   },
   {
-    id: 5, title: "Дэлхийн түүхэнд үлдээсэн мөр", period: '1219–1227 он · Хожмын өв', location: 'Төв Ази, Хятад, Баруун Ази, Европыг холбосон замууд', person: 'Чингис хаан, түүний залгамжлагчид, энгийн иргэд', activity: 'timeline',
-    intro: "Чингис хааны аян дайн Евразийг хэрхэн өөрчилсөн бэ?",
+    id: 5, title: "Чингис хааны Хорезмын аян", period: '1218–1227 он', location: 'Төв Ази, Хорезмын хотууд, Орхоны хөндий', person: 'Чингис хаан, Зэв, Сүбэдэй, энгийн иргэд', activity: 'timeline',
+    intro: "Чингис хаан Хорезмын аянаар юу өөрчилсөн бэ?",
     sections: [
-      { title: "Хорезмын аян ба түүний үр дагавар", text: "Чингис хаан 1219 онд Хорезмын эсрэг аян дайныг удирдав. Монголын эрхшээл Төв Азид тэлж, олон хот сүйдэн, энгийн иргэд амь нас, амьжиргаагаа алджээ. Хожим түүний залгамжлагчдын үед Евразийн зарим замаар худалдаа, мэдлэгийн солилцоо өргөжив." },
-      { title: 'Зам дагуух харилцаа', text: 'Монголын ноёрхлын үед Евразийн зарим замаар худалдаачин, элч, аялагч зорчих нөхцөл сайжирч, бараа болон мэдлэгийн солилцоо өргөжжээ. Энэ харьцангуй тогтвортой байдлыг Pax Mongolica гэж нэрлэдэг. Гэвч бүх нутагт, бүх хүнд, үргэлж энх тайван байсан гэсэн үг биш. Замын аюулгүй байдал цаг үе, захирагч, бүс нутгаас хамаарч байв.' },
-      { title: 'Байлдан дагуулалтын хор уршиг', text: 'Тэлэлт нь хот сүйдэх, хүн ам олноор амь үрэгдэх, олзлогдох, амьжиргаа тасалдах зэрэг хүнд хор уршиг дагуулсан. Хорезмын хотуудын сүйрэл үүний тод жишээ юм. Худалдаа, соёлын солилцооны ололт эдгээр хохирлыг зөвтгөхгүй. Эртний сурвалжийн хохирлын тоо харилцан зөрдөг тул энэ тоглоом баталгаагүй нийт тоо санал болгохгүй.' },
-      { title: 'Монгол ба дэлхийн ач холбогдлыг ялгах нь', text: 'Монголын түүхэнд 1206 оны нэгдэл төрийн байгуулал, хамтын харьяаллын чухал зааг болсон. Дэлхийн түүхэнд хожмын тэлэлт Евразийн олон нийгмийг илүү нягт холбож, мөн үлэмж сүйрэл авчирсан. Эдгээр нь холбоотой боловч ижил ойлголт биш. Түүхийг үнэлэхдээ хэн ашиг хүртсэн, хэн хохирсон, ямар хугацаанд өөрчлөлт гарсныг хамт асуугаарай.' }
+      { title: "Хорезмын аян ба түүний үр дагавар", text: "Ойролцоогоор 1218 онд худалдааны жин, элч нарт халдсан хэрэг хямрал болж, Чингис хаан 1219 онд Хорезмын эсрэг аян дайныг өөрөө удирдав. Монголын эрхшээл Төв Азид тэлж, олон хот сүйдэн, энгийн иргэд амь нас, амьжиргаагаа алджээ." },
+      { title: 'Зэв, Сүбэдэйн хамтарсан аян', text: 'Чингис хааны итгэлтэй жанжид Зэв, Сүбэдэй нар хамтран баруун зүгийн алсын аянд оролцсон. Холын аян дахь хамтын удирдлага, хөдөлгөөний зохицуулалт нь тухайн үеийн цэргийн зохион байгуулалтын нэг хэсэг байв. Энэ аян Чингис хааны амьдралдаа өрнөсөн.' },
+      { title: 'Байлдан дагуулалтын хор уршиг', text: 'Тэлэлт нь хот сүйдэх, хүн ам олноор амь үрэгдэх, олзлогдох, амьжиргаа тасалдах зэрэг хүнд хор уршиг дагуулсан. Хорезмын хотуудын сүйрэл үүний тод жишээ юм. Эртний сурвалжийн хохирлын тоо харилцан зөрдөг тул энэ тоглоом баталгаагүй нийт тоо санал болгохгүй.' },
+      { title: 'Чингис хаан юу үлдээсэн бэ?', text: 'Монголын түүхэнд 1206 оны нэгдэл төрийн байгуулал, хамтын харьяаллын чухал зааг болсон. Чингис хааны өөрийн үйл хэрэгт мянгатын зохион байгуулалт, чадварт тулгуурласан томилгоо, Орхоны хөндийн өргөөний газар, 1219 онд эхэлсэн Хорезмын аян багтана. Тэрээр 1227 онд нас барсан. Түүхийг үнэлэхдээ хэн ашиг хүртсэн, хэн хохирсон, ямар хугацаанд өөрчлөлт гарсныг хамт асуугаарай.' }
     ],
-    causes: "Чингис хааны үед эзэнт гүрэн тэлж, алслагдсан олон нутаг нэг захиргаанд оров.",
-    consequences: "Хожим зарим замаар худалдаачид, урчууд илүү чөлөөтэй зорчих болжээ. Дайн, хохирол бүс нутаг бүрд адилгүй байв.",
-    significance: "Чингис хааны байлдан дагуулал, залгамжлагчдын үеийн худалдааны өсөлтийг цаг хугацаагаар нь ялгаж үнэлнэ."
+    causes: "Худалдааны жин, элч нарт халдсан хямрал нь Чингис хааны үед аян дайнд хүргэх нэг шалтгаан болсон.",
+    consequences: "1219 онд эхэлсэн аян дайнаар Монголын эрхшээл Төв Азид тэлж, хот суурин, энгийн иргэдэд их хохирол учрав.",
+    significance: "Чингис хааны байлдан дагуулалт ба түүний байгуулсан төрийг он цаг, хүрээ, хүний үр дагавраар нь ялгаж үнэлнэ."
   }
 ];
 
@@ -202,8 +184,8 @@ const factRows = [
   [2, 'Угсааны эрх үлдсэн', 'Гавьяаг үнэлсэн ч хааны гэр бүлийн онцгой байр суурь, өв залгамжлал хадгалагдсан.', 'openstax14-2'],
   [2, 'Бөртэ хатан', 'Бөртэ бол Чингис хааны гол хатан. Ордон, өрхийн удирдлагын оролцоог нь сургалтын тайлбар болгон авч үзнэ; түүний улс төрийн нөлөөний хэмжээ, шийдвэр бүрийг энэ багц бие даан нотлоогүй.', 'openstax14-2'],
   [2, 'Зэв ба Сүбээдэй', 'Зэв, Сүбэдэй нар Чингис хааны жанжид бөгөөд хамтран баруун зүгийн аянд оролцсон. Энэ холбоог бие даасан аудит Iranica-гийн мэдээтэй тулгасан.', 'openstax14-2'],
-  [2, 'Елюй Чуцайн мэдлэг', 'Кидан гаралтай Елюй Чуцай Өгэдэйн үед татвар, бүртгэлийн ажлыг хөгжүүлэхэд оролцсон. Бүх шинэчлэлийг ганцаараа хийсэн гэж үзэхгүй.', 'openstax14-2'],
-  [2, 'Өгэдэйн залгамжлал', 'Өгэдэй бол Чингис хааны хүү, түүний дараах их хаан; 1229–1241 онд төр барьсан.', 'columbia-ogedei'],
+  [2, 'Елюй Чуцайн мэдлэг', 'Кидан гаралтай Елюй Чуцай Чингис хааны хүрээлэлд орж, захиргааны зөвлөгөө өгсөн. Түүний хожмын үеийн ажлыг энэ тоглоомд авч үзэхгүй.', 'openstax14-2'],
+  [2, 'Өгэдэй — Чингис хааны хүү', 'Өгэдэй бол Чингис хаан, Бөртэ хатны хүү. Хэрэйдтэй тулалдсаны дараа шархадсан түүнд Борохул тусалсан тухай Нууц товчоонд өгүүлдэг. Түүний хаанчлалыг энэ тоглоомд авч үзэхгүй.', 'sun-secret-history'],
   [2, 'Чулуунд үлдсэн Есүнгэ', 'Чингисийн чулууны түгээмэл уншлага Есүнгэний холын харвалтыг тэмдэглэдэг.', 'altaica-stone'],
   [3, 'Аравт', 'Аравт нь аравтын шатлалын суурь нэгж; нэрлэсэн хэмжээ нь арван хүн.', 'columbia-army'],
   [3, 'Зуут', 'Арван аравт нэг зуут болох зарчимтай.', 'columbia-army'],
@@ -212,20 +194,20 @@ const factRows = [
   [3, 'Шинэ нэгж, шинэ холбоо', 'Өөр өөр аймгийн хүмүүсийг нэгжүүдэд хуваарилах нь хуучин аймгийн удирдлагын нөлөөг сулруулах зорилготой байв.', 'columbia-identity'],
   [3, 'Морины үүрэг', 'Морьт цэргийн хөдөлгөөн нь Монголын дайтах арга, алсын аянд чухал байв.', 'columbia-army'],
   [3, 'Наху гүн, 1204 он', 'Найманыг ялсан нь нэгдлийн замд чухал алхам болов. Сурах бичигт энэ ялалтыг Чингис хааны удирдах чадварын жишээ болгон авчээ.', 'lesson'],
-  [4, '1220 оны үүслийн уламжлал', 'Хархорумын эхлэлийг Чингис хаан 1220 онд өргөөний газар сонгосонтой холбодог уламжлал бий. Энэ нь бүхэл хот тэр онд баригдсан нотолгоо биш. Бие даасан аудит энэ ялгааг Bonn-ы тайлбарт тулгуурлан тэмдэглэсэн.', 'britannica-karakorum'],
-  [4, 'Өгэдэйн хот', 'Хархорумыг нийслэл хот болгон хөгжүүлсэн бүтээн байгуулалт Өгэдэйтэй холбоотой; 1235 оноос эхэлсэн үе шатыг 1220 оны үүслийн уламжлалаас ялгана.', 'columbia-ogedei'],
-  [4, '1235 оны үе шат', '1235 оноос эхэлсэн хотын бүтээн байгуулалтыг Өгэдэйн засаглалтай холбоно. Бие даасан аудит Mapping Karakorum судалгааг ишилсэн; энэ он нь хотын бүх барилга дууссан огноо биш.', 'openstax14-2'],
+  [4, '1220 оны үүслийн уламжлал', 'Орхоны хөндийд өргөөний газар сонгосон уламжлалыг Чингис хаан, 1220 онтой холбодог. Энэ нь бүхэл хот тэр онд баригдсан нотолгоо биш. Бие даасан аудит энэ ялгааг Bonn-ы тайлбарт тулгуурлан тэмдэглэсэн.', 'bonn-karakorum'],
+  [4, 'Орхоны хөндийн буудал', 'Чингис хааны үед Орхоны хөндий нь өргөө, цугларалт, захиргааны төв болж байв. Тоглоомын хотын загвар нь энэ үеийг тайлбарлах бүдүүвч.', 'unesco-orkhon'],
+  [4, 'Өргөө ба хот', 'Өргөөний газар сонгосон уламжлал нь хотын бүтээн байгуулалтын тухай биш. Загварыг археологийн нарийн төлөвлөгөө гэж үзэхгүй.', 'bonn-karakorum'],
   [4, 'Орхоны хөндий', 'Орхоны хөндийн соёлын дурсгалт газар нь Монголын төв хэсэгт оршдог.', 'unesco-orkhon'],
-  [4, 'Өртөөний сүлжээ', 'Өртөө нь элч, мэдээг дамжуулах сүлжээ байсан; Өгэдэйн үед өргөжсөн.', 'openstax14-2'],
-  [4, 'Татвар ба захиргаа', 'Өгэдэйн үед эзэлсэн нутгийн тогтмол татвар, бүртгэлийг хөгжүүлэх ажил явагдсан.', 'columbia-ogedei'],
-  [4, 'Худалдаачдын оролцоо', 'Өгэдэй худалдаачдыг дэмжиж, олон нутгийн санхүүгийн мэргэжилтнүүдийг захиргаандаа ашигласан.', 'columbia-ogedei'],
-  [5, 'Pax Mongolica', 'Энэ нэр томьёо Монголын үеийн Евразийн харьцангуй аюулгүй харилцаа, худалдааг тайлбарладаг.', 'columbia-pax'],
-  [5, 'Бүх газар энх биш', 'Монголын ханлигуудын хооронд зөрчил гардаг байсан тул Pax Mongolica-г тасралтгүй нийтлэг энх тайван гэж ойлгохгүй.', 'columbia-pax'],
-  [5, 'Хорезмын сүйрэл', 'Хорезмын аян дайны үеэр Мерв, Нишапур зэрэг хотууд ихээхэн сүйрэл амссан.', 'openstax14-2'],
-  [5, 'Харилцааны хүрээ', 'Холын замаар бараа төдийгүй хүмүүс, мэдлэг, үзэл санаа солилцох боломж нэмэгдсэн.', 'openstax14-2'],
-  [5, 'Хоёр талыг хамтад нь', 'Соёлын нөлөөг үнэлэх нь байлдан дагуулалтын харгислалыг үл тоох шалтгаан биш.', 'columbia-balance'],
-  [5, 'Нэгдэл ба тэлэлт', 'Монголын төрийн нэгдэл, олон орныг хамарсан байлдан дагуулалт нь хоорондоо холбоотой боловч ялгаатай үйл явц.', 'columbia-unity'],
-  [5, 'Хожмын хуваагдал', 'Мөнх хааны дараах эрх мэдлийн тэмцэл нь эзэнт гүрний улс төрийн нэгдлийг сулруулсан.', 'openstax14-2']
+  [4, 'Элч, мэдээ дамжуулах сүлжээ', 'Элч, мэдээг дамжуулах буудлуудын сүлжээ Чингис хааны үед холын аян, захиргааг холбоход хэрэгтэй байв.', 'openstax14-2'],
+  [4, 'Тэмдэглэл ба бүртгэл', 'Шихихутугт маргаан шийдэх, шийдвэрээ бичгээр тэмдэглэх үүрэг өгсөн тухай Нууц товчоонд өгүүлдэг.', 'sun-secret-history'],
+  [4, 'Холын бараа ба элч', 'Чингис хааны үед холын жин, элч нар Хорезм руу явж байв. Ойролцоогоор 1218 оны хямрал нь аян дайнд хүргэх нэг шалтгаан болсон.', 'openstax14-2'],
+  [5, 'Хорезмын аяны эхлэл', 'Чингис хаан 1219 онд Хорезмын эсрэг аян дайныг өөрөө удирдав.', 'openstax14-2'],
+  [5, 'Хотуудын сүйрэл', 'Хорезмын аян дайны үеэр Мерв, Нишапур зэрэг хотууд ихээхэн сүйрэл амссан.', 'openstax14-2'],
+  [5, 'Дайны хүний хохирол', 'Хотуудын сүйрэлтэй хамт энгийн иргэд амь нас, амьжиргаагаа алджээ. Хохирлын тоог энэ тоглоом баталгаагүй санал болгохгүй.', 'openstax14-2'],
+  [5, 'Зэв, Сүбэдэйн хамтарсан аян', 'Зэв, Сүбэдэй нар Чингис хааны үед баруун зүгийн алсын аянд хамтран оролцсон.', 'iranica-mongols'],
+  [5, 'Хоёр талыг хамтад нь', 'Аян дайны үр дүнг үнэлэхдээ эзэлсэн нутгийн захиргаа ба энгийн иргэдийн хохирлыг хамтатган авч үзнэ.', 'columbia-balance'],
+  [5, 'Нэгдэл ба аян', '1206 оны төрийн нэгдэл нь 1219 онд эхэлсэн Хорезмын аян дайны зохион байгуулалтын нөхцөл болсон.', 'columbia-unity'],
+  [5, '1227 он', 'Чингис хаан 1227 онд нас барсан. Түүний дараах үеийн өөрчлөлтийг энэ тоглоомд авч үзэхгүй.', 'openstax14-2']
 ];
 export const facts = factRows.map(([chapter, title, text, source], i) => ({ id: `fact-${i + 1}`, chapter, title, text, source }));
 
@@ -375,24 +357,23 @@ export const people = [
   },
   {
     id: 'yelu', name: 'Елюй Чуцай', tribe: 'Кидан', origin: 'Суурин захиргааны мэдлэгтэй кидан түшмэл.', office: 'Зөвлөх, захиргааны түшмэл; албан эрхийн бүх хүрээг энд тогтоогоогүй',
-    achievement: 'Өгэдэйн үед татвар, бүртгэлийн тогтолцоог хөгжүүлэхэд оролцсон.', connection: 'Чингис хааны хүрээлэлд орж, хожим Өгэдэйн захиргаанд ажилласан.',
-    significance: 'Сургалтын тайлбар: эзэлсэн нутгийг удирдахад бүртгэл, татварын мэдлэг хэрэгтэйг авч үзнэ; захиргааны бүх шинэчлэлийг ганц хүнд хамааруулахгүй.', source: 'openstax14-2',
+    achievement: 'Чингис хааны хүрээлэлд орж, захиргааны зөвлөгөө өгсөн.', connection: 'Чингис хааны үед түүний хүрээлэлд орсон; түүний хожмын үеийн ажлыг энэ тоглоомд авч үзэхгүй.',
+    significance: 'Сургалтын тайлбар: эзэлсэн нутгийг удирдахад бүртгэл, захиргааны мэдлэг хэрэгтэйг авч үзнэ; захиргааны бүх шинэчлэлийг ганц хүнд хамааруулахгүй.', source: 'openstax14-2',
     evidence: [
-      { claim: 'Кидан түшмэл, Чингис хаантай холбоо, Өгэдэйн үеийн татвар ба бүртгэл.', source: 'openstax14-2', locator: '§14.2, Елюй Чуцай ба Өгэдэйн татварын тухай хэсэг', status: 'Аудитаар хэсэгчлэн тулгасан — албан эрх, бодлогын бүх хүрээг батлаагүй' },
-      { claim: 'Захиргаанд бүртгэл, татварын мэдлэгийн ач холбогдол.', source: 'openstax14-2', locator: '§14.2-ийн Өгэдэйн засаглалын тайлбарт тулгуурласан дүгнэлт.', status: 'Тайлбар — шинэчлэл бүрийн дан зохиогчийг бие даан тогтоогоогүй' },
+      { claim: 'Кидан түшмэл, Чингис хаантай холбогдсон, захиргааны зөвлөгөө өгсөн.', source: 'openstax14-2', locator: '§14.2, Елюй Чуцайн тухай хэсэг', status: 'Аудитаар хэсэгчлэн тулгасан — албан эрх, бодлогын бүх хүрээг батлаагүй' },
+      { claim: 'Захиргаанд бүртгэл, бичгийн мэдлэгийн ач холбогдол.', source: 'openstax14-2', locator: '§14.2-ийн захиргааны тайлбарт тулгуурласан дүгнэлт.', status: 'Тайлбар — шинэчлэл бүрийн дан зохиогчийг бие даан тогтоогоогүй' },
       { claim: 'Албан тушаалын нарийн хүрээ, бодлогын хувь нэмрийн хэмжээ.', source: 'openstax14-2', locator: '§14.2 дангаараа хангалтгүй.', status: 'Нээлттэй — тусгай судалгааны тодорхой эшлэлээр нэмж шалгах шаардлагатай' }
     ]
   },
   {
-    id: 'ogedei', name: 'Өгэдэй хаан', tribe: 'Чингис хааны гэр бүл', origin: 'Чингис хаан, Бөртэ хатны хүү.', office: 'Их хаан, 1229–1241',
-    achievement: 'Хархорумын 1235 оноос эхэлсэн хот байгуулалттай холбоотой; өртөө, тогтмол татварын захиргааг өргөжүүлсэн.',
-    connection: 'Чингис хааны залгамжлагч; Елюй Чуцай зэрэг түшмэдтэй ажилласан.',
-    significance: 'Сургалтын тайлбар: төрийн байгуулалтыг нэг хааны амьдралаар хязгаарлахгүй. Түүний үед ч дайн үргэлжилснийг хамтатган авч үзнэ.', source: 'columbia-ogedei',
+    id: 'ogedei', name: 'Өгэдэй — Чингис хааны хүү', tribe: 'Чингис хааны гэр бүл', origin: 'Чингис хаан, Бөртэ хатны хүү.', office: 'Чингис хааны хүү; энэ тоглоомд түүний хаанчлалыг авч үзэхгүй',
+    achievement: 'Нууц товчооны §214-д Хэрэйдтэй тулалдсаны дараа шархадсан Өгэдэйд Борохул тусалсан тухай өгүүлдэг.',
+    connection: 'Чингис хааны гэр бүл; Борохул, Бөртэ хатантай холбоотой өгүүлэмж.',
+    significance: 'Сургалтын тайлбар: дайны түүхийг зөвхөн ялалтаар бус, шархадсан хүнд тусалсан үйл хэрэг, хүний хохирлоор нь авч үзнэ.', source: 'sun-secret-history',
     evidence: [
-      { claim: 'Чингис хааны залгамжлагч, 1229–1241 оны засаглал.', source: 'columbia-ogedei', locator: 'Ögödei, хаанчлал ба залгамжлалын тайлбар', status: 'Өмнөх аудит болон үргэлжлүүлсэн тоймоор дэмжигдсэн — энэ удаа шинээр татаж шалгаагүй' },
-      { claim: 'Хархорумын 1235 оноос эхэлсэн хот байгуулалт.', source: 'antiquity-karakorum', locator: 'Mapping Karakorum, хот байгуулалтын он цагийн хэсэг; ogedei.', status: 'Аудитаар тулгасан — 1220 оны үүслийн уламжлалаас тусад нь авч үзсэн' },
-      { claim: 'Өртөө, татвар, Елюй Чуцайн ажил; Бөртэтэй ураг төрлийн холбоо.', source: 'openstax14-2', locator: '§14.2, Өгэдэйн засаглал, өртөө, татвар, залгамжлалын хэсгүүд', status: 'Өмнөх аудитын хэсэгчилсэн баримт — бүх бодлогыг нэг хүнд хамааруулаагүй' },
-      { claim: 'Төрийн байгуулалт үе дамжсан ч дайн үргэлжилсэн.', source: 'columbia-ogedei', locator: 'Ögödei, нийслэл, татвар ба 1234 оны Алтан улсын ялагдлын тайлбар', status: 'Тайлбар — үе дамжсан засаглалын сургалтын дүгнэлт' }
+      { claim: 'Чингис хаан, Бөртэ хатны хүү гэсэн холбоо.', source: 'openstax14-2', locator: '§14.2, Чингис хааны хүүхдүүдийн тухай хэсэг', status: 'Өмнөх аудитын хэсэгчилсэн баримт — энэ удаа шинээр татаж шалгаагүй' },
+      { claim: 'Хэрэйдийн тулалдааны дараа шархадсан Өгэдэйд Борохул тусалсан.', source: 'sh-annotated', locator: 'Нууц товчоо §214', status: 'Сурвалжийн өгүүлэмж — бие даасан үйл явдлын баталгаа гэж үзэхгүй' },
+      { claim: 'Харилцан туслалцаа, дайны хохирлыг хамтатган авч үзэх.', source: 'sh-annotated', locator: 'Нууц товчоо §214-д тулгуурласан сургалтын тайлбар.', status: 'Тайлбар — түүний хожмын үеийн үүргийг энэ багц тогтоохгүй' }
     ]
   },
   {
@@ -411,14 +392,14 @@ export const people = [
 ];
 
 const exhibitRows = [
-  ['clothing', 'Хувцас — улирал ба нийгмийн ялгаа', '1253–1255 оны ажиглалтад тулгуурласан загвар', 'Рубрукийн аялсан Монголын эзэнт гүрний нутаг', 'Рубрук зуны торгон, даавуун хувцас, өвлийн үслэг дээл, хөрөнгийн ялгаатай хэрэглээг тэмдэглэсэн. Энэ нь бүх хүний ижил дүрэм биш; загварын эсгүүр, өнгө нь яг хуулбар биш.', 'Хувцас нь уур амьсгал, хөдөлмөр, хөрөнгө болон холын бараа солилцоотой холбоотой.', 'uw-rubruck', 'clothing'],
-  ['saddle', 'Эмээл ба эсгий тохмын загвар', 'XIII зууны дунд үеийн сэдэв', 'Евразийн нүүдэлчдийн ахуй', 'Рубрук эмээл, дөрөө, амгай хийх ажил болон эсгий тохмыг дурдсан. Загварын модон хийц, хэмжээ, чимэглэлийг тодорхой олдвороос сэргээгээгүй.', 'Морь унахад мал төдийгүй тоног хэрэгсэл, урчуудын хөдөлмөр хэрэгтэйг тайлбарлана.', 'uw-rubruck', 'saddle'],
+  ['clothing', 'Хувцас — улирал ба нийгмийн ялгаа', 'XII–XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Монголын өндөрлөгийн тал нутаг', 'Зуны хөнгөн хувцас, өвлийн үслэг дээл, хөрөнгийн ялгаатай хэрэглээг тайлбарлах сургалтын загвар. Энэ нь бүх хүний ижил дүрэм биш; загварын эсгүүр, өнгө нь яг хуулбар биш.', 'Хувцас нь уур амьсгал, хөдөлмөр, хөрөнгө болон холын бараа солилцоотой холбоотой.', 'openstax14-1', 'clothing'],
+  ['saddle', 'Эмээл ба эсгий тохмын загвар', 'XII–XIII зууны эхэн үеийн сэдэв', 'Монголын өндөрлөгийн тал нутаг', 'Морь унахад хэрэглэх эмээл, дөрөө, амгай, эсгий тохмыг тайлбарлах сургалтын загвар. Модон хийц, хэмжээ, чимэглэлийг тодорхой олдвороос сэргээгээгүй.', 'Морь унахад мал төдийгүй тоног хэрэгсэл, урчуудын хөдөлмөр хэрэгтэйг тайлбарлана.', 'columbia-army', 'saddle'],
   ['coins', 'Зоосны сургалтын сэргээн дүрслэл', 'Орчин үеийн сургалтын загвар; түүхэн эдийн огноо тогтоогоогүй', 'Тоглоомд бүтээсэн; тодорхой олдвор, музейн эдтэй адилтгаагүй', 'Зоосыг хэрхэн судлах тухай асуулт тавих зориулалттай зохиомол загвар. Лавлах каталог энэ удаа HTTP 403 буцаасан тул эдийн он, металл, үйлдвэрлэсэн газар, захирагчтай холбоог баталгаажуулаагүй. Өнгө, дүрс, тэмдэг нь түүхэн эдийн нотолгоо биш.', 'Зоосны он, материал, бичээс, олдсон газрыг тус тусад нь эх сурвалжаар шалгах хэрэгтэй. Энэ загвар тэдгээрийн хариуг өөрөө өгөхгүй.', 'bm-coin', 'coins'],
-  ['instrument', 'Чавхдаст хөгжмийн зэмсгийн загвар', '1253–1255 оны аяллын мэдээний сэдэв', 'Монголын орд, найрын орчин', 'Рубрук найрын үеийн хөгжимчин, олон төрлийн зэмсгийг дурдсан. Орчуулгад гитар хэмээн зүйрлэсэн нэрийг өнөөгийн гитар эсвэл яг морин хуур байсан гэсэн баталгаа болгохгүй. Хэлбэр, дуугаралтыг сэргээгээгүй.', 'Нүүдлийн амьдралын түүхэнд хөгжим, найр, хамтын зан үйлийг оруулан судална.', 'uw-rubruck', 'instrument'],
-  ['silk', 'Худалдааны торгоны багц', 'XIII зууны дунд үеийн сэдэв', 'Хятад, Перс ба тал нутгийг холбосон солилцоо', 'Рубрукийн хувцасны тайлбарт зүүн ба өмнөд нутгаас ирэх торго, алтлаг нэхмэл гардаг; аяллын эхэнд Солдайя дахь торгоны худалдааг дурдсан. Багц нь нэг бодит жингийн ачаа биш.', 'Торго нь хувцас, зэрэг зиндаа, холын худалдааны холбоог харуулна; бараа бүр зөвхөн худалдаагаар ирсэн гэж үзэхгүй.', 'uw-rubruck', 'silk'],
+  ['instrument', 'Чавхдаст хөгжмийн зэмсгийн загвар', 'XII–XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Монголын орд, найрын орчин', 'Цугларалт, найрын үеийн хөгжим, олон төрлийн зэмсгийг тайлбарлах сургалтын загвар. Хэлбэр, дуугаралтыг сэргээгээгүй; орчин үеийн зэмсэгтэй адилтгахгүй.', 'Нүүдлийн амьдралын түүхэнд хөгжим, найр, хамтын зан үйлийг оруулан судална.', 'openstax14-1', 'instrument'],
+  ['silk', 'Холын бараа — торгоны багц', 'XII–XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Тал нутгийг холбосон барааны солилцоо', 'Холын жингийн бараанд ордог торго, нэхмэл эдлэлийг тайлбарлах сургалтын загвар. Багц нь нэг бодит жингийн ачаа биш; гарал үүслийг сэргээгээгүй.', 'Торго нь хувцас, зэрэг зиндаа, холын барааны холбоог харуулна. Ойролцоогоор 1218 оны жингийн хямрал нь Хорезмын аян дайнд хүргэх нэг шалтгаан болсон.', 'openstax14-2', 'silk'],
   ['porcelain', 'Чимэглэлт савны сургалтын сэргээн дүрслэл', 'Орчин үеийн сургалтын загвар; түүхэн эдийн огноо тогтоогоогүй', 'Тоглоомд бүтээсэн; тодорхой үйлдвэрлэлийн төв, музейн эдтэй адилтгаагүй', 'Гар урлал, худалдааны сэдэвт зориулсан зохиомол савны загвар. Лавлах каталог энэ удаа HTTP 403 буцаасан тул бодит эдийн материал, он, үйлдвэрлэсэн газар, тархалтыг баталгаажуулаагүй. Загварын чимэглэл нь тодорхой олдворын хуулбар, худалдааны замын нотолгоо биш.', 'Гадаад төрхөөр нь эдийн материал, насыг баттай тогтоохгүй. Үйлдвэрлэсэн газар, огноо, бодит тархалтын баримтыг тус тусад нь шаардана.', 'bm-porcelain', 'porcelain'],
-  ['settlement', 'Нүүдлийн хүрээ буудлын загвар', 'XIII зууны дунд үеийн сэдэв', 'Рубрукийн аяллын тал нутгийн буудлууд', 'Гэр, ачаатай тэрэг, мал сүрэг бүхий улирлын буудлыг дүрслэнэ. Рубрук өргөө, тэрэгний эгнээ, бэлчээрийн улирлын шилжилтийг тайлбарласан. Байнгын хот, бүх өрхийн ижил төлөвлөгөө, малтлагын зураглал биш.', 'Нүүдэл нь зохион байгуулалтгүй тэнүүчлэл бус, ус, бэлчээр, өрхийн ажлын зохицуулалттайг ойлгуулна.', 'uw-rubruck', 'settlement'],
-  ['map', 'Түүхэн аяллын газрын зураг — Рубрук', '1253–1255 оны аяллыг тайлбарлах орчин үеийн бүдүүвч', 'Хар тэнгисээс Хархорум хүрэх Евразийн орон зай', 'Вашингтоны их сургуулийн аяллын зураг, бичвэрт тулгуурлах сургалтын үзмэр. Дундад зууны жинхэнэ газрын зураг биш; эх зургийг импортлоогүй, замын нарийн цэг, масштаб, улсын хил баталгаажуулаагүй.', 'Хэзээ, хаана аялсныг харьцуулж, аяллын замыг улс төрийн хилээс ялган уншихад тустай.', 'uw-rubruck-map', 'map'],
+  ['settlement', 'Нүүдлийн хүрээ буудлын загвар', 'XII–XIII зууны эхэн үеийн сэдэв', 'Монголын өндөрлөгийн улирлын буудлууд', 'Гэр, ачаатай тэрэг, мал сүрэг бүхий улирлын буудлыг дүрслэнэ. Өргөө, тэрэгний эгнээ, бэлчээрийн улирлын шилжилт нь нүүдлийн ажлын зохицуулалтыг харуулна. Байнгын хот, бүх өрхийн ижил төлөвлөгөө, малтлагын зураглал биш.', 'Нүүдэл нь зохион байгуулалтгүй тэнүүчлэл бус, ус, бэлчээр, өрхийн ажлын зохицуулалттайг ойлгуулна.', 'openstax14-1', 'settlement'],
+  ['map', 'Хорезмын аяны чиглэлийн бүдүүвч зураг', '1218–1221 оны үйл явдлыг тайлбарлах орчин үеийн бүдүүвч', 'Монголын өндөрлөгөөс Төв Ази руу чиглэсэн орон зай', 'Аяны чиглэл, зарим хотын байршлыг харуулах сургалтын үзмэр. Дундад зууны жинхэнэ газрын зураг биш; замын нарийн цэг, масштаб, улсын хил баталгаажуулаагүй.', 'Хэзээ, хаана хөдөлснийг харьцуулж, аяны чиглэлийг улс төрийн хилээс ялган уншихад тустай.', 'openstax14-2', 'map'],
   ['stone', 'Чингисийн чулуу — Есүнгэний бичээс', 'Харваа: де Рахевильцийн тайлбараар 1224 он; чулуу босгож бичсэн он маргаантай', 'Өвөр Байгал; эх дурсгал Эрмитажид', 'Түгээмэл уншлагаар Есүнгэ 335 алд хол харвасан тухай өгүүлдэг. И. де Рахевильц үйл явдлыг 1224 онд хамааруулдаг ч бичээс сийлж чулуу босгосон огноо тусдаа хэлэлцүүлэгтэй. Зарим үгийн уншлага ч маргаантай. Эндэх чулуу нь эх дурсгалын хуулбар бус, сургалтын бүдүүвч загвар.', 'Бичээсийн уншлага, өгүүлсэн үйл явдлын он, дурсгал бүтээсэн огноог ялгаж судлах жишээ.', 'altaica-stone', 'stone'],
   ['ger', 'Нүүдлийн гэрийн загвар', 'XII–XIII зууны сэдэвчилсэн загвар', 'Монголын өндөрлөг', 'Эсгий бүрээст зөөврийн сууцыг хялбаршуулан дүрслэв. Тодорхой малтлагын олдворын хуулбар биш.', 'Нүүдэл, өрхийн амьдрал, улс төрийн цугларалтын холбоог ойлгуулна.', 'openstax14-1', 'ger'],
   ['horse', 'Морьт хөдөлгөөний загвар', 'XIII зууны сэдэвчилсэн загвар', 'Евразийн тал нутаг', 'Морийг зорчих, мэдээ хүргэх, цэргийн хөдөлгөөний үндэс болгон тайлбарлана. Үүлдэр, тоноглолыг яг сэргээгээгүй.', 'Хурд дангаараа бус, зохион байгуулалттай нийлж үр дүн өгдгийг харуулна.', 'columbia-army', 'horse'],
@@ -428,11 +409,11 @@ const exhibitRows = [
   ['decimal', 'Аравтын шатлалын самбар', 'Орчин үеийн сургалтын хэрэглэгдэхүүн', 'Тоглоомд зориулан бүтээсэн', '10, 100, 1000, 10000 гэсэн нэрлэсэн нэгжийг харагдуулна. Энэ самбар өөрөө эртний олдвор биш.', 'Тоон шатлал ба захирах харилцааг ялган ойлгуулна.', 'columbia-army', 'tablets'],
   ['script', 'Бичгийн уламжлалын самбар', 'XIII зууны сэдэвчилсэн загвар', 'Монголын төрийн бичгийн уламжлал', 'Уйгур бичгийн суурьтай монгол бичгийн захиргааны үүргийг тайлбарлана. Чимэг тэмдэг нь уншигдах түүхэн баримтын хуулбар биш.', 'Төрийн бүртгэл, тушаал дамжуулалтад бичиг хэрэгтэйг харуулна.', 'openstax14-2', 'scroll'],
   ['law', 'Засаг ба дэгийн тайлбар', 'XIII зууны сэдэвчилсэн загвар', 'Монголын эзэнт гүрэн', 'Захиргааны дэгийг тайлбарлах бэлгэдэлт хуйлмал. Их засгийн бүрэн эх хадгалагдсан ном мэт үзүүлэхгүй, зохиомол заалт эшлэхгүй.', 'Эх сурвалжийн хязгаарыг хүндэтгэн төрийн дэгийг судлахад тустай.', 'openstax14-2', 'scroll'],
-  ['paiza', 'Гэрэгэний бэлгэдэлт загвар', 'XIII зууны сэдэвчилсэн загвар', 'Монголын эзэнт гүрэн', 'Зорчих эрх, өртөөний үйлчилгээг тайлбарлах пайз. Эндэх хэлбэр, тэмдэг нь тодорхой музейн гэрэгэний хуулбар биш.', 'Холын харилцаанд зөвшөөрөл, эрх мэдлийн баталгаа хэрэгтэй байсныг харуулна.', 'openstax14-2', 'paiza'],
-  ['relay', 'Өртөөний буудлын загвар', 'Өгэдэйн үеийг тайлбарлах загвар', 'Эзэнт гүрний замын сүлжээ', 'Морь сэлгэх, элч амрах, хангамж авах сүлжээний нэг зангилааг дүрслэв. Яг байршил, хоорондын зайг сэргээгээгүй.', 'Мэдээлэл ба захиргааг холбосон дэд бүтцийн үүргийг харуулна.', 'openstax14-2', 'station'],
-  ['city', 'Хархорумын хотын загвар', '1235 оноос эхэлсэн бүтээн байгуулалтыг тайлбарлах загвар', 'Орхоны хөндий', 'Хотын төв, зам, худалдааны талбайг хялбаршуулсан. 1220 онд өргөөний газар сонгосон гэх уламжлалыг Өгэдэйн 1235 оноос эхэлсэн хот байгуулалттай адилтгахгүй. Загвар нь археологийн нарийн төлөвлөгөө биш.', 'Чингис хаантай холбодог үүслийн уламжлал, Өгэдэйн хот байгуулалтыг ялгана.', 'columbia-ogedei', 'city'],
-  ['goods', 'Худалдааны ачааны загвар', 'XIII–XIV зууны сэдэвчилсэн загвар', 'Евразийн худалдааны зам', 'Багцалсан бараагаар холын худалдааг төлөөлүүлэв. Нэг бодит жингийн ачааны жагсаалт, гарал үүслийг сэргээгээгүй.', 'Худалдаа нь тээвэр, хамгаалалт, татварын сүлжээнд түшиглэдгийг харуулна.', 'columbia-pax', 'cargo'],
-  ['ledger', 'Татварын бүртгэлийн загвар', 'Өгэдэйн үеийг тайлбарлах загвар', 'Эзэнт гүрний захиргаа', 'Орлого, нөөцийг бүртгэх ажлыг бэлгэдсэн самбар. Тэмдэглэгээ нь хадгалагдсан татварын дансны хуулбар биш.', 'Байлдан эзэлсэн нутгийг удаан удирдахад тогтмол захиргаа хэрэгтэйг тайлбарлана.', 'openstax14-2', 'tablet'],
+  ['paiza', 'Гэрэгэний бэлгэдэлт загвар', 'XII–XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Монголын тал нутаг', 'Зорчих эрх, элч солилцох буудлын үйлчилгээг тайлбарлах пайз. Эндэх хэлбэр, тэмдэг нь тодорхой музейн гэрэгэний хуулбар биш.', 'Холын харилцаанд зөвшөөрөл, эрх мэдлийн баталгаа хэрэгтэй байсныг харуулна.', 'openstax14-2', 'paiza'],
+  ['relay', 'Элч солилцох буудлын загвар', 'XII–XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Монголын тал нутгийн замын сүлжээ', 'Морь сэлгэх, элч амрах, хангамж авах сүлжээний нэг зангилааг дүрслэв. Яг байршил, хоорондын зайг сэргээгээгүй.', 'Мэдээлэл ба захиргааг холбосон дэд бүтцийн үүргийг харуулна.', 'openstax14-2', 'station'],
+  ['city', 'Орхоны хөндийн өргөөний загвар', '1220 оны өргөөний газрын уламжлалыг тайлбарлах загвар', 'Орхоны хөндий', 'Өргөө, цугларалтын талбай, захиргааны төвийг хялбаршуулан дүрслэв. 1220 онд өргөөний газар сонгосон гэх уламжлал нь бүхэл хот тэр онд баригдсан нотолгоо биш. Загвар нь археологийн нарийн төлөвлөгөө биш.', 'Чингис хаантай холбодог үүслийн уламжлал, тоглоомын бүдүүвч загварыг ялгана.', 'bonn-karakorum', 'city'],
+  ['goods', 'Холын жингийн ачааны загвар', 'XII–XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Тал нутгаас Төв Ази руу чиглэсэн харилцаа', 'Багцалсан бараагаар холын жингийн аяллыг төлөөлүүлэв. Нэг бодит жингийн ачааны жагсаалт, гарал үүслийг сэргээгээгүй.', 'Холын бараа нь тээвэр, хамгаалалт, элч нарын үүрэгтэй холбоотой байсныг харуулна.', 'openstax14-2', 'cargo'],
+  ['ledger', 'Шийдвэрийн тэмдэглэлийн хуйлмал', 'XIII зууны эхэн үеийн сэдэвчилсэн загвар', 'Монголын төрийн захиргаа', 'Маргаан шийдсэн шийдвэр, захиргааны тэмдэглэлийг бүртгэх ажлыг бэлгэдсэн хуйлмал. Тэмдэглэгээ нь хадгалагдсан түүхэн дансны хуулбар биш.', 'Нэгдсэн захиргаанд шийдвэрээ бичгээр үлдээх нь яагаад чухал байсныг тайлбарлана.', 'sun-secret-history', 'tablet'],
   ['ruins', 'Сүйрсэн хотын дурсамж', 'XIII зууны дайны сэдэвчилсэн загвар', 'Хорезмын хотуудын тухай тайлбар', 'Эвдэрсэн ханын загвар нь Мерв, Нишапур зэрэг хотын сүйрлийг сануулна. Аль нэг хотын яг малтлагын зураглал биш.', 'Худалдааны ололт дайны хохирол, хүний зовлонг үгүйсгэхгүйг сануулна.', 'openstax14-2', 'ruins']
 ];
 export const exhibits = exhibitRows.map(([id, name, date, origin, description, significance, source, kind]) => ({ id, name, date, origin, description, significance, source, kind }));
@@ -464,17 +445,17 @@ const questionRows = [
     'Зөв. Өндөрлөгийн баруун талын Найманы хүчний 1204 оны ялагдал нэгдлийн гол заагт тооцогдоно.'
   ]],
   [0, "Тэмүжин нэгдэлд хэрхэн хүрсэн бэ?", ["Бүх аймгийг гэрлэлтийн холбоогоор нэгтгэсэн", "Холбоотон татаж, өрсөлдөгчдөө давсан", "Хуралдайгаар анх удаа холбоотон олсон", "Аймаг бүрийг хуучин ханаар нь бие даан захируулсан"], 1, "Тоорил, Жамуха нартай байгуулсан холбоо, 1204 оны ялалт нь нэгдэл олон үе шаттай байсныг харуулдаг.", "lesson", ["Дахин бодоорой. Тоорил, Жамуха нартай байгуулсан холбоо, 1204 оны ялалт нь нэгдэл олон үе шаттай байсныг харуулдаг.", "Зөв. Тоорил, Жамуха нартай байгуулсан холбоо, 1204 оны ялалт нь нэгдэл олон үе шаттай байсныг харуулдаг.", "Дахин бодоорой. Тоорил, Жамуха нартай байгуулсан холбоо, 1204 оны ялалт нь нэгдэл олон үе шаттай байсныг харуулдаг.", "Дахин бодоорой. Тоорил, Жамуха нартай байгуулсан холбоо, 1204 оны ялалт нь нэгдэл олон үе шаттай байсныг харуулдаг."]],
-  [1, 'Их Монгол Улс байгуулагдсаны гол зааг аль он бэ?', ['1204', '1229', '1206', '1235'], 2, '1206 оны хуралдай Тэмүжиний нэгдсэн манлайллыг бататгасан. Нэгдэл өмнөх олон жилийн явцтай холбоотой ч энэ оныг улс байгуулагдсаны гол зааг гэж үздэг.', 'columbia-unity', [
+  [1, 'Их Монгол Улс байгуулагдсаны гол зааг аль он бэ?', ['1204', '1206', '1220', '1227'], 1, '1206 оны хуралдай Тэмүжиний нэгдсэн манлайллыг бататгасан. Нэгдэл өмнөх олон жилийн явцтай холбоотой ч энэ оныг улс байгуулагдсаны гол зааг гэж үздэг.', 'columbia-unity', [
     '1204 он Найманы ялагдалтай холбоотой; асуусан хуралдайн он биш.',
-    '1229 он Өгэдэйн засаглал эхэлсэн он; Чингис хааны 1206 оны хуралдайгаас хожуу.',
     'Зөв. 1206 оны хуралдай нэгдсэн манлайллыг хүлээн зөвшөөрсөн гол зааг юм.',
-    '1235 оныг Өгэдэйн үеийн Хархорумын хот байгуулалттай холбодог; улс байгуулагдсан заагтай адилтгахгүй.'
+    '1220 оныг Орхоны хөндийд өргөөний газар сонгосон уламжлалтай холбодог; улс байгуулагдсан зааг биш.',
+    '1227 онд Чингис хаан нас барсан; улс байгуулагдсан заагаас хожуу.'
   ]],
-  [1, 'Чингис хааны хувь хүний нэр аль нь вэ?', ['Тэмүжин', 'Тоорил', 'Жамуха', 'Өгэдэй'], 0, 'Тэмүжин бол хувь хүний нэр, Чингис хаан бол алдаршсан цол. Нэг хүний нэр, цолыг бусад удирдагчдын нэрээс ялгана.', 'columbia-unity', [
+  [1, 'Чингис хааны хувь хүний нэр аль нь вэ?', ['Тэмүжин', 'Тоорил', 'Жамуха', 'Боорчи'], 0, 'Тэмүжин бол хувь хүний нэр, Чингис хаан бол алдаршсан цол. Нэг хүний нэр, цолыг бусад удирдагчдын нэрээс ялгана.', 'columbia-unity', [
     'Зөв. Тэмүжин нэртэй удирдагч Чингис хаан цолоор алдаршсан.',
     'Тоорил бол Хэрэйдийн Ван хан; Чингис хааны өөр нэр биш.',
     'Жамуха бол Тэмүжиний анд, хожмын өрсөлдөгч; хоёр өөр хүн.',
-    'Өгэдэй бол Чингис хааны хүү, залгамжлагч; эцгийнх нь хувь хүний нэр биш.'
+    'Боорчи бол Чингис хааны эртний нөхөр, цэргийн захирагч; түүний хувь хүний нэр биш.'
   ]],
   [1, '1206 оны хуралдайн улс төрийн үүргийг аль нь зөв тайлбарлах вэ?', ['Нийт иргэний тэгш саналаар төрийг сонгох хурал', 'Аймаг бүрийн тусгаар захиргааг хэвээр батлах хурал', 'Хамгийн ахмад хүүд хаан ширээг шууд шилжүүлэх ёслол', 'Манлайлал, шийдвэрийг хүлээн зөвшөөрөх чуулган'], 3, 'Хуралдай манлайлал, томоохон шийдвэрийг хүлээн зөвшөөрөх улс төрийн чуулган байв. Тоглоомын төлөөлөгчдийн үг, дараалал нь сургалтын зохиомж; 1206 оны хурлын тэмдэглэл биш.', 'openstax14-2', [
     'Орчин үеийн бүх иргэний тэгш саналтай сонгуулийг тухайн үеийн ноёдын чуулганд шууд хамааруулж болохгүй.',
@@ -508,7 +489,7 @@ const questionRows = [
     'Ордон, өрх дэх чухал оролцоо нь аравтын цэргийн ерөнхий жанжны алба хашсан гэсэн баталгаа биш.',
     'Залгамжлалд гэр бүл чухал ч Бөртэ хуралдайг орлон ганцаараа шийдсэн гэсэн дүгнэлт нотлогдоогүй.'
   ]],
-  [2, "Чингис хаан Шихихутугт ямар үүрэг өгсөн бэ?", ["Баруун гарын түмнийг захирах", "Хархорумын ордныг бариулах", "Хэргийг шүүн тасалж, шийдвэрийг бүртгэх", "Худалдааны жинг ахлан явах"], 2, "«Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "lesson", ["Дахин бодоорой. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "Дахин бодоорой. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "Зөв. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "Дахин бодоорой. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг."]],
+  [2, "Чингис хаан Шихихутугт ямар үүрэг өгсөн бэ?", ["Баруун гарын түмнийг захирах", "Орхоны хөндийд өргөөний газар сонгох", "Хэргийг шүүн тасалж, шийдвэрийг бүртгэх", "Худалдааны жинг ахлан явах"], 2, "«Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "lesson", ["Дахин бодоорой. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "Дахин бодоорой. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "Зөв. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг.", "Дахин бодоорой. «Монголын нууц товчоо»-ны §203-т шүүх, бүртгэх үүргийг өгүүлдэг."]],
   [3, 'Арван аравт ямар нэгж болох вэ?', ['Түмт', 'Мянгат', 'Аравт', 'Зуут'], 3, 'Арван аравт: 10 × 10 = 100, буюу нэг зуут. Энэ нь шатлалын нэрлэсэн хэмжээ болохоос тухайн мөчийн бодит хүн тооллого биш.', 'columbia-army', [
     'Түмт нь 10,000 гэсэн нэрлэсэн хэмжээтэй; арван аравт биш, арван мянгат нийлнэ.',
     'Мянгатад арван зуут нийлнэ; энд арван аравт гэж асуусан тул нэг шат ахиулжээ.',
@@ -529,23 +510,23 @@ const questionRows = [
     'Шаталсан захиргаа нь нэгжийн албыг дурын сонголт болгох бус, үүрэг ба хариуцлагыг тодорхойлохтой холбоотой.'
   ]],
   [3, "«Олноос олон, цөөнөөс цөөн гарз» хэмээх үгийг сурах бичигт хэрхэн тайлбарласан бэ?", ["Ялалт зөвхөн цэргийн тооноос хамаарна", "Цөөн хүнтэй тал үргэлж ялна", "Нэгж бүр ижил тооны хүнтэй байх ёстой", "Цэргийн тооноос гадна ухаан, зориг чухал"], 3, "Чингис хаан давуу хүчтэй өрсөлдөгчийн өмнө цэргүүдээ зоригжуулсан гэж сурах бичигт тайлбарлажээ.", "lesson", ["Дахин бодоорой. Чингис хаан давуу хүчтэй өрсөлдөгчийн өмнө цэргүүдээ зоригжуулсан гэж сурах бичигт тайлбарлажээ.", "Дахин бодоорой. Чингис хаан давуу хүчтэй өрсөлдөгчийн өмнө цэргүүдээ зоригжуулсан гэж сурах бичигт тайлбарлажээ.", "Дахин бодоорой. Чингис хаан давуу хүчтэй өрсөлдөгчийн өмнө цэргүүдээ зоригжуулсан гэж сурах бичигт тайлбарлажээ.", "Зөв. Чингис хаан давуу хүчтэй өрсөлдөгчийн өмнө цэргүүдээ зоригжуулсан гэж сурах бичигт тайлбарлажээ."]],
-  [4, 'Хархорумын 1220 оныг юутай холбодог вэ?', ['Чингис хааны өргөөний газрыг сонгосон гэх уламжлал', 'Өгэдэйн нийслэлийн хэрэм, ордон барьж эхэлсэн үе', 'Хархорумын хотын бүх хэсэг баригдаж дууссан он', 'Рубрук Хархорумд хүрч хотыг дүрсэлсэн аяллын үе'], 0, '1220 бол өргөөний газрын эхлэлтэй холбодог уламжлалт огноо. Бие даасан аудит Bonn-ы тайлбарыг үүнд, археологийн судалгааг Өгэдэйн 1235 оноос эхэлсэн хот байгуулалтад ялган ишилсэн.', 'britannica-karakorum', [
-    'Зөв. Энэ нь үүслийн уламжлал болохоос бүхэл хотыг 1220 онд барьсан археологийн баталгаа биш.',
-    'Өгэдэйн хот байгуулалтын үеийг 1235 оноос ялган авч үзнэ; 1220 оны өргөөний газрын уламжлалтай адил биш.',
+  [4, 'Чингис хаан 1220 онд өргөөний газар сонгосон гэж уламжлалд өгүүлдэг хөндий аль вэ?', ['Ононы хөндий', 'Хэрлэнгийн хөндий', 'Орхоны хөндий', 'Туулын хөндий'], 2, 'Орхоны хөндийд өргөөний газар сонгосон уламжлалыг Чингис хаан, 1220 онтой холбодог. Бие даасан аудит Bonn-ы тайлбарыг үүнд тулгуурлан тайлбарласан.', 'bonn-karakorum', [
+    'Ононы эх орчмыг 1206 оны хуралдайтай холбодог; энэ нь 1220 оны өргөөний газрын хөндий биш.',
+    'Хэрлэнгийн сав Тэмүжиний тал нутгийн орчинтой холбоотой ч өргөөний газрыг тэнд сонгосон гэж тайлбарлахгүй.',
+    'Зөв. Орхоны хөндийд өргөөний газар сонгосон уламжлалыг 1220 онтой холбодог.',
+    'Туул нь мөн Монголын төв нутгийн гол боловч энэ уламжлал Орхоны хөндийтэй холбоотой.'
+  ]],
+  [4, '1220 оны өргөөний газрын тухай уламжлалыг хэрхэн ойлгох вэ?', ['Бүхэл хот тэр онд баригдаж дууссан', 'Өргөөний газар сонгосон тухай уламжлалт тайлбар', 'Хорезмын аян дайн эхэлсэн он', 'Чингис хаан нас барсан он'], 1, '1220 бол өргөөний газрын эхлэлтэй холбодог уламжлалт огноо. Энэ нь бүхэл хот тэр онд баригдсан археологийн баталгаа биш.', 'bonn-karakorum', [
     '1220 гэсэн уламжлалт огноо хэрэм, ордон, гудамж бүхэлдээ дууссан гэдгийг нотлохгүй.',
-    'Рубрукийн аялал 1253–1255 онд болсон; 1220 оны үүслийн уламжлалаас хожуу.'
+    'Зөв. Энэ нь үүслийн уламжлал болохоос бүхэл хотыг 1220 онд барьсан баталгаа биш.',
+    'Хорезмын аян 1219 онд эхэлсэн; 1220 оны өргөөний газрын уламжлалтай адилтгахгүй.',
+    'Чингис хаан 1227 онд нас барсан; 1220 оны өргөөний газрын уламжлалаас хожуу.'
   ]],
-  [4, '1235 оноос Хархорумын хот байгуулалтыг аль хаантай холбох вэ?', ['Чингис', 'Өгэдэй', 'Мөнх', 'Хубилай'], 1, '1235 оноос эхэлсэн хотын бүтээн байгуулалтыг Өгэдэйн засаглалтай холбоно. Чингис хааны өргөөний газартай холбодог 1220 оны уламжлал нь өөр үе шат юм.', 'columbia-ogedei', [
-    'Чингис хаантай 1220 оны үүслийн уламжлалыг холбодог; 1235 оны бүтээн байгуулалтын үед тэр нас барсан байсан.',
-    'Зөв. Өгэдэйн үеийн хот байгуулалтыг 1235 оноос эхэлсэн үе шат гэж ялгана.',
-    'Мөнхийн засаглал 1251 онд эхэлсэн; хотын хожмын амьдралтай холбоотой ч 1235 оны хаан биш.',
-    'Хубилай бол хожмын үеийн хаан; Өгэдэйн 1235 оны бүтээн байгуулалтыг түүнд хамааруулахгүй.'
-  ]],
-  [4, 'Хархорум аль хөндийд орших вэ?', ['Ононы хөндий', 'Хэрлэнгийн хөндий', 'Орхоны хөндий', 'Туулын хөндий'], 2, 'Хархорум нь Монголын төв хэсгийн Орхоны хөндийд, өнөөгийн Хархорин орчимд оршино. Хуралдайн орчин, Тэмүжиний бага насны нутаг, нийслэлийн байршлыг хооронд нь андуурахгүй.', 'britannica-karakorum', [
-    'Ононы эх орчмыг 1206 оны хуралдайтай холбодог; энэ нь Хархорумын хотын байршил биш.',
-    'Хэрлэнгийн сав Тэмүжиний тал нутгийн орчинтой холбоотой ч Хархорумыг тэнд байрлуулахгүй.',
-    'Зөв. Хархорумын туурь Орхоны хөндийд, өнөөгийн Хархорин орчимд бий.',
-    'Туул нь мөн Монголын төв нутгийн гол боловч Хархорумын туурь байрлах голын хөндий нь Орхон юм.'
+  [4, 'Чингис хаан Боорчид ямар үүрэг хүлээлгэсэн бэ?', ['Баруун гарын цэргийг захирах', 'Хэргийг шүүн таслах', 'Орхоны өргөөний газрыг сонгох', 'Хорезмын аяныг удирдах'], 0, '«Монголын нууц товчоо»-ны §205-д Боорчийг баруун гарын цэргийг захирахаар томилсон тухай өгүүлдэг.', 'sun-secret-history', [
+    'Зөв. Нууц товчооны §205-д баруун гарыг захирах томилгоог өгүүлдэг.',
+    'Шүүн таслах, шийдвэр бүртгэх үүргийг Шихихутугт өгсөн тухай өгүүлдэг.',
+    'Өргөөний газар сонгосон уламжлалыг Чингис хааны өөрийн шийдвэртэй холбодог.',
+    'Хорезмын аяныг 1219 онд Чингис хаан өөрөө удирдаж эхэлсэн.'
   ]],
   [4, 'Өртөөний гол үүрэг юу байв?', ['Жингийн барааг худалдах байнгын зах ажиллуулах', 'Аймгийн хилийг сахих цэргийн цайз байгуулах', 'Улирлын бэлчээрийг өрх бүрд хуваарилан олгох', 'Элч, мэдээ, хангамжийг дамжуулах'], 3, 'Өртөө нь морь сэлгэх, амрах, хангамж авах боломжтой харилцааны сүлжээ байв. Худалдаанд дэмжлэг үзүүлж болох ч өртөөг зах, цайз, бэлчээр хуваарилах газар гэж адилтгахгүй.', 'openstax14-2', [
     'Өртөө худалдаанд тусалж болох ч үндсэн үүрэг нь бараа арилжих байнгын зах ажиллуулах биш.',
@@ -553,32 +534,32 @@ const questionRows = [
     'Бэлчээр ашиглалт хангамжид хамаатай боловч өрх бүрд бэлчээр олгох нь энд асуусан өртөөний гол үүрэг биш.',
     'Зөв. Элч, мэдээ болон зорчилтын хангамжийг шатлан дамжуулах нь өртөөний гол үүрэг.'
   ]],
-  [4, "Чингис хааны өөрийнх нь үйл хэрэг аль вэ?", ["Мянгатын захирагчдыг томилж, нэгдсэн төрөө бэхжүүлсэн", "1235 онд Хархорумын бүтээн байгуулалтыг удирдсан", "1229 онд Өгэдэйг их хаанд өргөмжилсөн", "1250-иад онд Рубрукийг ордондоо хүлээн авсан"], 0, "Чингис хаан 1227 онд нас барсан. Бусад үйл явдал түүний залгамжлагчдын үед хамаарна.", "lesson", ["Зөв. Чингис хаан 1227 онд нас барсан. Бусад үйл явдал түүний залгамжлагчдын үед хамаарна.", "Дахин бодоорой. Чингис хаан 1227 онд нас барсан. Бусад үйл явдал түүний залгамжлагчдын үед хамаарна.", "Дахин бодоорой. Чингис хаан 1227 онд нас барсан. Бусад үйл явдал түүний залгамжлагчдын үед хамаарна.", "Дахин бодоорой. Чингис хаан 1227 онд нас барсан. Бусад үйл явдал түүний залгамжлагчдын үед хамаарна."]],
-  [5, 'Pax Mongolica-г аль нь зөв тайлбарлах вэ?', ['Эзэнт гүрний дотоодод жигд тогтсон энх тайван', 'Зарим замын харьцангуй аюулгүй харилцаа', '1206 оны хуралдайгаар байгуулсан худалдааны гэрээ', 'Ханлигуудын хуваагдлаар эхэлсэн нэгэн төрлийн дэг'], 1, 'Pax Mongolica нь зарим замын харьцангуй аюулгүй харилцааг тайлбарладаг. Ханлигууд хоорондоо тэмцэлдэж байсан нь нэг бүсийн аяллын боломжийг бүх нутаг, бүх үед хамааруулж болохгүйг харуулна.', 'columbia-pax', [
-    'Эзэнт гүрний дотор ч зөрчил, дайн үргэлжилсэн тул жигд энх тайван гэж тайлбарлахгүй.',
-    'Зөв. Аюулгүй байдал нь харьцангуй бөгөөд зам, бүс нутаг, цаг үеэс хамаарсан.',
-    'Энэ нь 1206 онд байгуулсан нэг гэрээний нэр биш; харилцааны тодорхой нөхцөлийг тайлбарлах нэр томьёо.',
-    'Ханлигууд тус тусын бодлоготой, зөрчилтэй байсан; хуваагдал бүх газарт нэгэн төрлийн дэг тогтоогоогүй.'
+  [4, "Чингис хааны өөрийнх нь үйл хэрэг аль вэ?", ["Мянгатын захирагчдыг томилж, нэгдсэн төрөө бэхжүүлсэн", "Аймаг бүрийн хуучин ноёныг бүрмөсөн халсан", "Орхоны хөндийд 1220 онд бүрэн хот барьж дуусгасан", "Их засгийн бүрэн эхийг өөрөө бичсэн"], 0, "Чингис хаан мянгатын зохион байгуулалт, захирагчдын томилгоогоор нэгдсэн төрөө бэхжүүлсэн. Бусад сонголт нь түүний үйл хэрэгт хамаарахгүй.", "lesson", ["Зөв. Чингис хаан мянгатын захирагчдыг томилж, нэгдсэн захиргааг бэхжүүлсэн.", "Дахин бодоорой. Шинэ нэгжүүд хуучин ноёдын нөлөөг сулруулсан ч бүрмөсөн халсан гэсэн баримт байхгүй.", "Дахин бодоорой. 1220 он нь өргөөний газар сонгосон уламжлалтай холбоотой; бүрэн хот барьж дуусгасан он биш.", "Дахин бодоорой. Их засгийн бүрэн эхийг хадгалагдсан нэг ном гэж үзэхгүй; зохиомол заалт эшлэхгүй."]],
+  [5, 'Хорезмын аян дайн хэзээ эхэлсэн бэ?', ['1206', '1218', '1219', '1227'], 2, 'Ойролцоогоор 1218 онд худалдааны жин, элч нарт халдсан хямрал гарч, Чингис хаан 1219 онд Хорезмын эсрэг аян дайныг өөрөө удирдаж эхэлсэн.', 'openstax14-2', [
+    '1206 бол хуралдайн он; Хорезмын аян дайн түүнээс хожуу эхэлсэн.',
+    '1218 орчимд жин, элч нарт халдсан хямрал гарсан. Аян дайн өөрөө дараа жил эхэлсэн.',
+    'Зөв. Чингис хаан 1219 онд Хорезмын эсрэг аян дайныг удирдаж эхэлсэн.',
+    '1227 онд Чингис хаан нас барсан; аян дайн түүнээс өмнө эхэлсэн.'
   ]],
-  [5, 'Монголын эзэнт гүрний тэлэлт хүн бүрд ашигтай байсан гэх дүгнэлтийг ямар баримт няцаах вэ?', ['Жингийн ашиг нэмэгдсэн хэмжээг', 'Төрийн татварын орлого өссөнийг', 'Дайн ба энгийн иргэдийн хохирлыг', 'Өртөөгөөр аялах хугацаа багассаныг'], 2, 'Худалдааны өсөлт нь хот сүйдэх, амь нас, эрх чөлөө, амьжиргаагаа алдах хохирлыг арилгахгүй. Ашиг хүртсэн худалдаачин, захиргаанаас гадна дайнд өртсөн иргэдийн туршлагыг харьцуулна.', 'columbia-balance', [
-    'Жингийн ашиг өссөн нь тодорхой бүлгийн олз; бусдын амь нас, амьжиргааны хохирлыг хэмжихгүй.',
-    'Төрийн орлого өссөн нь иргэн бүр хожсоны баталгаа биш; татвар, дайны дарамтад өртөгсдийг тусад нь авч үзнэ.',
-    'Зөв. Дайн, энгийн иргэдийн хохирол нь худалдааны ололтоор бүх хүний туршлагыг төлөөлүүлж болохгүйг харуулна.',
-    'Аяллын хугацаа багасах нь зорчигчдод ашигтай байж болох ч дайнд өртсөн хүмүүсийн хохирлыг харуулах хэмжүүр биш.'
+  [5, 'Хорезмын аян дайны үр дагаврыг аль нь зөв тайлбарлах вэ?', ['Хотууд сүйдэж, энгийн иргэд амь нас, амьжиргаагаа алдсан', 'Бүх хотод нийтлэг захиргаа шууд тогтсон', 'Аян дайн ямар ч хохиролгүй дууссан', 'Зөвхөн цэргийн тоног хэрэгсэл солигдсон'], 0, 'Мерв, Нишапур зэрэг хотууд сүйдэж, энгийн иргэд амь нас, амьжиргаагаа алджээ. Хохирлын тоог сурвалжууд өөр өөрөөр тэмдэглэдэг.', 'openstax14-2', [
+    'Зөв. Хотуудын сүйрэл ба энгийн иргэдийн хохирол нь аяны үр дагаврын гол хэсэг.',
+    'Нийтлэг захиргаа шууд тогтсон гэж тайлбарлах нь аяны үр дагаврыг хэт хялбарчилна.',
+    'Аян дайн хүнд хохиролгүй байсан гэж үзэх нь сурвалжийн өгүүлэмжтэй нийцэхгүй.',
+    'Зөвхөн тоног хэрэгсэл солигдсон гэсэн тайлбар нь хүний хохирлыг орхигдуулна.'
   ]],
-  [5, 'Холын замын барааны бус солилцоог хамгийн өргөн хүрээнд аль нь тайлбарлах вэ?', ['Зөвхөн элчийн захидал, цэргийн мэдээ', 'Зөвхөн шашны номлол, мөргөлийн зан үйл', 'Зөвхөн татварын данс, захиргааны арга', 'Мэдлэг, үзэл санаа, хүмүүсийн туршлага'], 3, 'Бараатай хамт аялагчдын газар орны мэдээ, шашны үзэл, урчуудын мэдлэг зэрэг дамжиж байв. Элч, шашин, захиргаа бол энэ солилцооны хэсгүүд; аль нэгээр нь бүх хүрээг хязгаарлахгүй.', 'openstax14-2', [
-    'Элчийн захидал, цэргийн мэдээ нь солилцооны хэсэг боловч шашин, урлал, аялагчдын мэдлэгийг багтаахгүй.',
-    'Шашны үзэл дамжсан ч барааны бус солилцоо зөвхөн шашнаар хязгаарлагдаагүй.',
-    'Бүртгэл, захиргааны мэдлэг солилцож болох ч хүмүүсийн бусад туршлага, үзэл санааг үүгээр хязгаарлахгүй.',
-    'Зөв. Энэ өргөн хүрээ нь шашин, гар урлал, аяллын мэдлэг зэрэг олон төрлийн солилцоог багтаана.'
+  [5, 'Чингис хааны үед Зэв, Сүбэдэй хамтран юунд оролцсон бэ?', ['Баруун зүгийн алсын аянд', 'Орхоны хөндийн өргөөний барилгад', 'Шүүн таслах ажиллагаанд', 'Мянгатын захирагчдын томилгоонд'], 0, 'Зэв, Сүбэдэй нар Чингис хааны үед баруун зүгийн алсын аянд хамтран оролцсон.', 'iranica-mongols', [
+    'Зөв. Зэв, Сүбэдэйн хамтарсан баруун зүгийн аян Чингис хааны амьдралдаа өрнөсөн.',
+    'Өргөөний газар сонгосон уламжлалыг Чингис хааны шийдвэртэй холбодог; Зэв, Сүбэдэйн үүрэг биш.',
+    'Шүүн таслах, шийдвэр бүртгэх үүргийг Шихихутугт өгсөн тухай өгүүлдэг.',
+    'Мянгатын захирагчдыг Чингис хаан томилжээ; Зэв, Сүбэдэй цэргийн жанжид байв.'
   ]],
-  [5, 'Монголын нэгдэл ба эзэнт гүрний тэлэлтийг яаж ойлгох вэ?', ['Холбоотой боловч ялгаатай үйл явц', '1206 онд зэрэг дууссан нэг үйл явц', 'Нэгдлээс үл хамаарах тусдаа үйл явц', 'Нийслэл барьснаар эхэлсэн нэг үйл явц'], 0, '1206 оны төрийн нэгдэл хожмын тэлэлтийн зохион байгуулалтын нөхцөлд нөлөөлсөн. Гэхдээ Евразийн олон орныг хамарсан аян дайн өөр хугацаа, хүрээ, хүний үр дагавартай.', 'columbia-unity', [
-    'Зөв. Дотоод нэгдэл ба гадаад тэлэлт холбоотой ч хамрах нутаг, он цаг, үр дагавар нь ялгаатай.',
-    '1206 оны хуралдайгаар Евразийн бүх аян дуусаагүй; тэлэлт хожим олон үеэр үргэлжилсэн.',
-    'Төр, цэргийн зохион байгуулалт тэлэлтэд нөлөөлсөн тул хоорондоо үл хамаарах гэж үзэхгүй.',
-    'Нэгдэл хот байгуулалтаас өмнө өрнөсөн; Хархорумын бүтээн байгуулалт хоёр үйл явцын ганц эхлэл биш.'
+  [5, 'Чингис хааны аян дайны үр нөлөөг хэрхэн үнэлэх вэ?', ['Зөвхөн ололт, хохиролгүй', 'Зөвхөн хохирол, ололтгүй', 'Байлдан дагуулалтын үр дүн ба хүний хохирлыг хамтатган', 'Хохирлын тоог сурвалжгүйгээр таамаглах'], 2, 'Аян дайны үр нөлөөг үнэлэхдээ эзэлсэн нутгийн захиргаа ба энгийн иргэдийн хохирлыг хамтатган авч үзнэ. Хохирлын тоо сурвалж бүрд өөр байдаг.', 'columbia-balance', [
+    'Зөвхөн ололт гэж үнэлэх нь хот сүйдсэн, иргэд амь нас, амьжиргаагаа алдсан үйл явдлыг орхигдуулна.',
+    'Зөвхөн хохирол гэж үнэлэх нь төрийн зохион байгуулалтын өөрчлөлтийг үл тооно.',
+    'Зөв. Хоёр талыг хамтатган үнэлэх нь сургалтын тайлбарын зарчим.',
+    'Эртний сурвалжийн тоо зөрдөг тул баталгаагүй нийт тоо санал болгохгүй.'
   ]],
-  [5, "Чингис хааны өөрийн удирдсан аян аль нь вэ?", ["1230-аад оны сүүлчийн Бат хааны баруун зүгийн аян", "1219 онд эхэлсэн Хорезмын аян", "1258 оны Багдадын аян", "1274 оны Япон руу хийсэн аян"], 1, "Хорезмын аян Чингис хааны үед эхэлсэн. Бусад аян түүнийг нас барсны дараа болсон.", "openstax14-2", ["Дахин бодоорой. Хорезмын аян Чингис хааны үед эхэлсэн. Бусад аян түүнийг нас барсны дараа болсон.", "Зөв. Хорезмын аян Чингис хааны үед эхэлсэн. Бусад аян түүнийг нас барсны дараа болсон.", "Дахин бодоорой. Хорезмын аян Чингис хааны үед эхэлсэн. Бусад аян түүнийг нас барсны дараа болсон.", "Дахин бодоорой. Хорезмын аян Чингис хааны үед эхэлсэн. Бусад аян түүнийг нас барсны дараа болсон."]]
+  [5, "Чингис хаан 1219 онд аль аяныг өөрөө удирдаж эхэлсэн бэ?", ["Найманы эсрэг тулалдаан", "Хорезмын аян", "Татарын эсрэг аян", "Орхоны өргөөний газрын сонголт"], 1, "Чингис хаан 1219 онд Хорезмын эсрэг аян дайныг өөрөө удирдаж эхэлсэн. Найманы хүч 1204 онд ялагдсан.", "openstax14-2", ["Найманы хүч 1204 онд ялагдсан; энэ нь 1219 оны аян биш.", "Зөв. Хорезмын аян 1219 онд эхэлж, Чингис хаан түүнийг өөрөө удирдав.", "Татартай тэмцэл XII зууны сүүлчийн үйл явдал; 1219 оны аянтай адилтгахгүй.", "Орхоны хөндийд өргөөний газар сонгосон уламжлалыг 1220 онтой холбодог; энэ нь аян дайн биш."]]
 ];
 // Explicit prompt-to-ID registry: reordering rows does not change identity.
 // If wording changes, update the key but retain its ID. Never recycle IDs.
@@ -603,16 +584,16 @@ const questionIds = {
   'Түмтийн нэрлэсэн хэмжээ хэд вэ?': 'q-18',
   'Өөр аймгийн хүмүүсийг нэгжид хуваарилах нэг зорилго юу вэ?': 'q-19',
   '«Олноос олон, цөөнөөс цөөн гарз» хэмээх үгийг сурах бичигт хэрхэн тайлбарласан бэ?': 'q-20',
-  'Хархорумын 1220 оныг юутай холбодог вэ?': 'q-21',
-  '1235 оноос Хархорумын хот байгуулалтыг аль хаантай холбох вэ?': 'q-22',
-  'Хархорум аль хөндийд орших вэ?': 'q-23',
+  'Чингис хаан 1220 онд өргөөний газар сонгосон гэж уламжлалд өгүүлдэг хөндий аль вэ?': 'q-21',
+  '1220 оны өргөөний газрын тухай уламжлалыг хэрхэн ойлгох вэ?': 'q-22',
+  'Чингис хаан Боорчид ямар үүрэг хүлээлгэсэн бэ?': 'q-23',
   'Өртөөний гол үүрэг юу байв?': 'q-24',
   'Чингис хааны өөрийнх нь үйл хэрэг аль вэ?': 'q-25',
-  'Pax Mongolica-г аль нь зөв тайлбарлах вэ?': 'q-26',
-  'Монголын эзэнт гүрний тэлэлт хүн бүрд ашигтай байсан гэх дүгнэлтийг ямар баримт няцаах вэ?': 'q-27',
-  'Холын замын барааны бус солилцоог хамгийн өргөн хүрээнд аль нь тайлбарлах вэ?': 'q-28',
-  'Монголын нэгдэл ба эзэнт гүрний тэлэлтийг яаж ойлгох вэ?': 'q-29',
-  'Чингис хааны өөрийн удирдсан аян аль нь вэ?': 'q-30'
+  'Хорезмын аян дайн хэзээ эхэлсэн бэ?': 'q-26',
+  'Хорезмын аян дайны үр дагаврыг аль нь зөв тайлбарлах вэ?': 'q-27',
+  'Чингис хааны үед Зэв, Сүбэдэй хамтран юунд оролцсон бэ?': 'q-28',
+  'Чингис хааны аян дайны үр нөлөөг хэрхэн үнэлэх вэ?': 'q-29',
+  'Чингис хаан 1219 онд аль аяныг өөрөө удирдаж эхэлсэн бэ?': 'q-30'
 };
 export const questions = questionRows.map(([chapter, prompt, options, answer, explanation, source, optionFeedback]) => {
   const id = questionIds[prompt];
@@ -623,18 +604,18 @@ export const questions = questionRows.map(([chapter, prompt, options, answer, ex
 
 export const events = [
   { year: 1180, displayYear: '1180-аад оны эх', title: 'Тэмүжин бие даасан холбоогоо бүрдүүлэв', text: 'OpenStax-ийн тайлбарт Тэмүжин 1180-аад оны эхээр Жамухаас салж, өөрийн удирдах холбоог бүрдүүлсэн гэж өгүүлдэг. Яг оныг тогтоогоогүй; эрэмбэлэхэд 1180 гэсэн төлөөлөх утгыг ашиглав. Залуу үеийн тухай мэдээг хожим бичигдсэн сурвалжаар дамжуулан судалдаг.', source: 'openstax14-1' },
+  { year: 1203, displayYear: '1203 он орчим — эрэмбэлэхэд ашигласан утга', title: 'Хэрэйдийн холбоо задарч, Борохул тусалсан нь', text: 'Нууц товчооны өгүүлэмжээр Хэрэйдтэй тулалдсаны дараа шархадсан Өгэдэйд Борохул тусалсан. Яг оныг энэ багц тогтоогоогүй тул эрэмбэлэхэд 1203 гэсэн төлөөлөх утгыг ашиглав.', source: 'sun-secret-history' },
   { year: 1204, title: 'Найманы хүч ялагдав', text: 'Нэгдлийн нэг томоохон өрсөлдөгч холбоо задарч, Тэмүжиний байр суурь бэхжив.', source: 'openstax14-1' },
+  { year: 1204, displayYear: '1204 он орчим', title: 'Зургаадай — Зэв болж дагалт орсон', text: 'Нууц товчооны §147-д Зургаадай өмнө нь Тэмүжиний эсрэг талд байснаа нуулгүй хэлснийг Чингис хаан үнэлж, Зэв хэмээн нэрлэн албандаа авсан тухай өгүүлдэг. Үйл явдлыг Найманы тулалдааны үетэй холбон тайлбарладаг; яг оныг энэ багц тогтоогоогүй.', source: 'sun-secret-history' },
   { year: 1206, title: 'Их Монгол Улсын зааг', text: 'Хуралдай Тэмүжиний манлайллыг бататгаж, Чингис хаан хэмээн өргөмжлөв.', source: 'columbia-unity' },
+  { year: 1206, displayYear: '1206 он — томилгоо', title: 'Шихихутугт шүүн таслах үүрэг өгөв', text: 'Нууц товчооны §203-д маргаан, гэмт хэргийг шийдэж, шийдвэрээ бичгээр тэмдэглэх үүргийг Шихихутугт өгсөн тухай өгүүлдэг. Мөн үед мянгатын захирагчдын томилгоо явагдсан.', source: 'sun-secret-history' },
   { year: 1218, title: 'Хорезмтой харилцаа хямрав', text: 'Ойролцоогоор энэ үед худалдааны жин, элч нарт халдсан хэрэг аян дайнд хүргэх хямралын нэг шалтгаан болов.', source: 'openstax14-2' },
-  { year: 1220, displayYear: '1220 он — уламжлалт огноо', title: 'Хархорумын төв буудлын эхлэл', text: 'Чингис хаан өргөөний газар сонгосонтой холбон уламжлан огноолдог. Бүхэл хот энэ онд баригдсан гэх нотолгоо биш; Өгэдэйн 1235 оноос эхэлсэн хот байгуулалтаас ялгана.', source: 'britannica-karakorum' },
+  { year: 1219, title: 'Хорезмын аян эхэлсэн', text: 'Чингис хаан Хорезмын эсрэг аян дайныг өөрөө удирдаж эхэлсэн.', source: 'openstax14-2' },
+  { year: 1220, displayYear: '1220 он — уламжлалт огноо', title: 'Орхоны хөндийд өргөөний газар', text: 'Чингис хаан өргөөний газар сонгосонтой холбон уламжлан огноолдог. Бүхэл хот энэ онд баригдсан гэх нотолгоо биш.', source: 'bonn-karakorum' },
+  { year: 1221, title: 'Хорезмын аяны төгсгөл', text: 'Аян дайны үеэр Мерв, Нишапур зэрэг хотууд ихээхэн сүйрэл амсаж, энгийн иргэд амь нас, амьжиргаагаа алджээ.', source: 'openstax14-2' },
+  { year: 1223, displayYear: '1223 он орчим', title: 'Зэв, Сүбэдэйн хамтарсан баруун аян', text: 'Чингис хааны үед Зэв, Сүбэдэй нар хамтран баруун зүгийн алсын аянд оролцсон. Яг оныг энэ багц тогтоогоогүй; эрэмбэлэхэд 1223 гэсэн төлөөлөх утгыг ашиглав.', source: 'iranica-mongols' },
   { year: 1224, displayYear: '1224 он орчим — харвааны тайлбар', title: 'Есүнгэний харваа', text: 'И. де Рахевильц харвааг 1224 онд болсон гэж үзсэн. Эрэмбэлэх он нь энэ үйл явдалд хамаарна. Чулуу босгож бичээс сийлсэн огноо тусдаа асуудал бөгөөд маргаантай.', source: 'anu-stone' },
-  { year: 1227, title: 'Чингис хаан нас барав', text: 'Түүний дараа залгамжлал, эзэнт гүрний захиргааг үргэлжлүүлэх асуудал тулгарсан. Нас барсан шалтгааныг энд эцэслээгүй.', source: 'openstax14-2' },
-  { year: 1229, title: 'Өгэдэйн засаглал эхлэв', text: 'Өгэдэй их хаан болж, 1241 он хүртэл төр барив.', source: 'columbia-ogedei' },
-  { year: 1234, title: 'Алтан улс мөхөв', text: 'Өгэдэйн үеийн аян дайнаар Умард Хятадын Алтан улс ялагдав; дайн хүн амд хохирол учруулсан.', source: 'columbia-ogedei' },
-  { year: 1235, title: 'Хархорумын хот байгуулалтын үе', text: 'Хотын бүтээн байгуулалт 1235 оноос эхэлсэн үе шатыг Өгэдэйн засаглалтай холбоно. Энэ нь 1220 оны өргөөний газрын үүслийн уламжлал болон бүх хот дууссан огноо хоёрын аль нь ч биш.', source: 'openstax14-2' },
-  { year: 1241, title: 'Өгэдэй нас барав', text: 'Залгамжлалын өрсөлдөөн дахин хурцдав. Тогтвортой засаглал автоматаар үргэлжлээгүй.', source: 'openstax14-2' },
-  { year: 1251, title: 'Мөнх их хаан болов', text: 'Залгамжлалын тэмцлийн дараа Мөнхийн засаглал эхлэв.', source: 'openstax14-2' },
-  { year: 1264, title: 'Хубилай, Аригбөхийн тэмцлийн төгсгөл', text: 'Аригбөх бууж өгсөн ч эзэнт гүрний хэсгүүдийн бие даасан бодлого үргэлжилсэн.', source: 'openstax14-2' }
+  { year: 1227, title: 'Чингис хаан нас барав', text: 'Тэрээр өөрийн амьдралдаа Их Монгол Улсыг байгуулж, мянгатын зохион байгуулалт, чадварт тулгуурласан томилгоог тогтоосон. Нас барсан шалтгааныг энд эцэслээгүй.', source: 'openstax14-2' },
 ];
 
 export const tribes = [
@@ -647,6 +628,6 @@ export const tribes = [
 
 export const conclusions = {
  mongolia: ['Чингис хаан олон аймгийг нэгтгэж, 1206 онд Их Монгол Улсыг байгуулсан.', 'Тэрээр төрийн албанд чадвар, үнэнч байдлыг үнэлж, мянгатын зохион байгуулалтаар нэгдсэн захиргааг бэхжүүлжээ.', 'Наху гүний жишээнээс түүний нөхцөл байдлыг үнэлж, цэргээ удирдах чадварыг харж болно.'],
- world: ['Чингис хааны аян дайнаар Монголын эрхшээл Төв Азид тэлж, олон хот, иргэн хүнд хохирол амсав.', 'Түүний байгуулсан эзэнт гүрэнд хожим худалдаа, мэдлэгийн солилцоо өргөжсөн ч дайн бүрэн зогсоогүй.'],
- distinction: 'Чингис хаан 1227 онд нас баржээ. Өгэдэйн үеийн хот байгуулалт, хожмын худалдааны өсөлт нь түүний байгуулсан төрийн өвийг залгамжлагчид нь хэрхэн хөгжүүлснийг харуулна.'
+ world: ['Чингис хааны аян дайнаар Монголын эрхшээл Төв Азид тэлж, олон хот, иргэн хүнд хохирол амсав.', 'Тэрээр 1218–1221 оны Хорезмын аянаа өөрөө удирдсан бөгөөд дайн, сүйрлийн хор уршгийг эзэнт гүрний өсөлтөөс салгаж үзэх ёстой.'],
+ distinction: 'Чингис хаан 1227 онд нас баржээ. Түүний өөрийнх нь үйл хэрэгт олон аймгийн нэгдэл, 1206 оны хуралдай, чадварт тулгуурласан томилгоо, мянгатын зохион байгуулалт, Орхоны хөндийн өргөөний газар, Хорезмын аян багтана.'
 };

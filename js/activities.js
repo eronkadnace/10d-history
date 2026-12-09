@@ -85,7 +85,7 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     setMessage(message, good);
   };
   const finish = message => {
-    if (disposed) return;
+    if (disposed || completed) return;
     say(message, true);
     completed = true;
   };
@@ -107,29 +107,6 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     if (description) node.append(el('p', description));
     parent.append(node);
     return node;
-  };
-  const question = (parent, prompt, options, correct, explanation, success) => {
-    const card = panel(parent, prompt);
-    const choices = el('div', null, 'ha-choices');
-    const answer = questions[prompt] ||= { order: shuffle(options.map((_, i) => i)), attempts: [], solved: false };
-    answer.order.forEach(index => {
-      const choice = button(options[index], () => {
-        if (answer.solved) return;
-        answer.attempts.push(index);
-        if (index === correct) {
-          answer.solved = true;
-          choices.querySelectorAll('button').forEach(node => { node.disabled = true; });
-          say(explanation, true);
-          success();
-        } else say(`Дахин эргэцүүлээрэй. ${explanation}`);
-      });
-      choice.disabled = answer.solved;
-      choices.append(choice);
-    });
-    card.append(choices);
-    // Rebuild dependent questions without dispatching synthetic UI events.
-    if (answer.solved) success();
-    return card;
   };
   const schematic = (parent, caption) => {
     const map = el('div', null, 'ha-map');
@@ -188,7 +165,17 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
   function mountMap() {
     let tribeId = state.tribe ?? null;
     let year = state.year ?? 1180;
-    capture = () => ({ tribe: tribeId, year });
+    const explored = new Set(state.explored || []);
+    const status = el('p', null, 'muted');
+    const completeMessage = 'Аймгийн байрлал, удирдагч, харилцааг харьцуулж, 1180–1206 оны өөрчлөлтийг судаллаа. Газарзүйн ойр байдал мөнхийн холбоог батлахгүй; цэг нь тогтсон хил биш.';
+    const maybeComplete = () => {
+      if (mounting || completed || explored.size < 5 || year < 1206) return;
+      finish(completeMessage);
+    };
+    const refresh = () => {
+      status.textContent = `Судалсан аймаг: ${explored.size}/5 · Сонгосон он: ${year}. Бүх аймгийн тэмдэглэгээг нээж, 1206 он хүртэл хөдөлгөөрэй.`;
+    };
+    capture = () => ({ tribe: tribeId, year, explored: [...explored] });
     body.append(el('p', 'Тодорхой бус байдал: цэгүүд бол харьцангуй байрлал; тогтсон хил, нүүдлийн зам, жил бүрийн эзэмшлийн зураг биш.', 'tag'));
     const split = el('div', null, 'ha-split'); body.append(split);
     const map = schematic(split, 'Хойд ↑ · Монголын өндөрлөг · Хэмжээсгүй бүдүүвч');
@@ -196,10 +183,13 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     tribes.slice(0, 5).forEach((tribe, i) => {
       const show = () => {
         tribeId = tribe.name;
+        if (!mounting) explored.add(i);
         map.querySelectorAll('button').forEach(node => node.setAttribute('aria-pressed', String(node === pin)));
         info.replaceChildren(el('h3', tribe.name));
         [['Удирдагч', tribe.leader], ['Нутаг', tribe.location], ['Харилцаа', tribe.relationships], ['Ач холбогдол', tribe.significance]].forEach(([key, value]) => info.append(el('p', `${key}: ${text(value)}`)));
         source(info, tribe.source);
+        refresh();
+        maybeComplete();
       };
       const pin = button(tribe.name, show);
       pin.classList.add('ha-pin'); pin.setAttribute('aria-pressed', 'false');
@@ -215,17 +205,18 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
       year = Number(slider.value);
       output.textContent = `${year} он · ${year < 1204 ? 'Холбоо, өрсөлдөөн удаан хугацаанд өөрчлөгдөв. Жил тус бүрийн хил энд дүрслэгдээгүй.' : year < 1206 ? '1204: Найманы хүч ялагдаж, Тэмүжиний байр суурь бэхжив.' : '1206: Хуралдай нэгдсэн манлайллыг бататгав; өмнөх зөрчил нэг өдөрт үгүй болоогүй.'}`;
       map.style.boxShadow = `inset 0 0 80px rgba(190,159,108,${(year - 1180) / 150})`;
+      refresh();
     };
     const stop = () => { clearInterval(timer); timer = null; play.textContent = '1206 он хүртэл тоглуулах'; };
     const play = button('1206 он хүртэл тоглуулах', () => {
       if (timer !== null) { stop(); return; }
-      if (reducedMotion || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { slider.value = '1206'; update(); return; }
+      if (reducedMotion || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { slider.value = '1206'; update(); maybeComplete(); return; }
       if (slider.value === '1206') slider.value = '1180';
       play.textContent = 'Түр зогсоох';
-      timer = setInterval(() => { slider.value = String(Number(slider.value) + 1); update(); if (slider.value === '1206') stop(); emit(); }, 350);
+      timer = setInterval(() => { slider.value = String(Number(slider.value) + 1); update(); maybeComplete(); if (slider.value === '1206') stop(); emit(); }, 350);
     });
-    listen(slider, 'input', () => { stop(); update(); }); controls.append(label, output, play); update();
-    question(body, 'Холбоотон байсан Тоорил, Тэмүжин хоёр хожим зөрчилдөв. Зургийг хэрхэн тайлбарлах вэ?', ['Аймгийн харилцаа нөхцөлөөс хамааран өөрчлөгдөнө; цэг нь тогтсон хил биш.', 'Хоёр цэг ойрхон тул тэд үргэлж холбоотон байна.', '1206 онд өмнөх бүх холбоо сайн дураар, хохиролгүй нэгдсэн.'], 0, 'Газарзүйн ойр байдал мөнхийн холбоог батлахгүй. Хамгаалалт, эрх мэдэл, өрсөлдөөн харилцааг өөрчилсөн.', () => finish('Зөв тайлбарлалаа. Бүдүүвчийн байрлалыг улс төрийн тогтмол харилцаатай адилтгаж болохгүй.'));
+    listen(slider, 'input', () => { stop(); update(); maybeComplete(); }); controls.append(label, output, play, status); update();
+    body.append(button('Судалгааг дуусгах', () => finish(completeMessage), true));
   }
 
   function mountAssembly() {
@@ -252,8 +243,8 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
       if (!getOrder().every((value, i) => value === i)) { retry('Эхлээд яагаад хамтрах хэрэгтэйг тогтооно. Дараа нь манлайллыг хүлээн зөвшөөрч, нийтлэг захиргааг бэхжүүлнэ. Дахин эрэмбэлээрэй.'); return; }
       if (confirmed) return;
       confirmed = true;
-      say('Зорилго → хүлээн зөвшөөрөл → нэгдэл. Одоо энэ холбооны утгыг бататгаарай.', true);
-      question(confirmation, '1206 оны хуралдайн үр дүнг батлах тайлбар аль вэ?', ['Бүх иргэн өнөөгийн адил тэгш санал өгсөн.', 'Манлайллыг бататгаж, нийтлэг улсын захиргааг бэхжүүлсэн ч зөрчил бүрэн арилаагүй.', 'Евразийн бүх байлдан дагуулалт тэр өдөр дууссан.'], 1, '1206 он бол Монголын төрийн нэгдлийн зааг; хожмын тэлэлтээс ялгаатай.', () => finish('Хуралдайн зорилго, эрх мэдлийг хүлээн зөвшөөрөх үйл явц, нэгдлийн үр дүнг зөв холболоо.'));
+      confirmation.replaceChildren(el('p', 'Зорилго → хүлээн зөвшөөрөл → нэгдэл. 1206 он бол Монголын төрийн нэгдлийн зааг; хожмын тэлэлтээс ялгаатай.', 'muted'));
+      finish('Хуралдайн зорилго, эрх мэдлийг хүлээн зөвшөөрөх үйл явц, нэгдлийн үр дүнг зөв холболоо.');
     };
     body.append(button('Дарааллыг шалгах', check, true), confirmation);
     if (confirmed) { confirmed = false; check(); }
@@ -300,13 +291,21 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     panel(comparison, 'Дараа · Нийтлэг захиргаа', 'Өөр аймгийн хүмүүсийг шинэ нэгжид хуваарилснаар тушаал дамжуулах, хамтран хөдөлгөх боломж нэмэгдсэн. Хуучин холбоо бүр мөсөн арилсангүй.');
     body.append(el('p', 'Арван нэгжийг зөв дараагийн шатлалд нэгтгэ. Эхний нэгжийг чирж тавих эсвэл сонгоод зөв савыг дар. Дараа нь үлдсэнийг нэг дор нэмж болно. Гарын Tab, Enter / зай товчийг ашиглана; Escape сонголтыг цуцална.', 'muted'));
     const work = panel(body); const review = el('div'); body.append(review);
+    const completeMessage = 'Бүтцийг өөрөө байгуулж, гурван шатлалыг баталлаа. Тушаал дамжуулах, хамтрах чадвар нэмэгдсэн ч албадлага ба дайны хохирлыг арилгаагүй. Аравтын зарчим өмнөх нүүдэлчдэд ч байсан.';
+    const showSummary = () => {
+      work.replaceChildren(
+        el('h3', 'Гурван шатлал бүрдлээ'),
+        el('p', 'Аравт → зуут → мянгат → түмт. Энэ бол нэрлэсэн хэмжээ; бодит бүрэлдэхүүн үргэлж яг ижил байгаагүй.'),
+        el('p', 'Шатлал нь захирах холбоог бэхжүүлсэн. Үр ашигтай цэргийн хүч байлдан дагуулалтад ашиглагдаж, энгийн иргэдэд хохирол учруулсан.')
+      );
+    };
     const tiers = [{ unit: 10, name: 'Аравт', target: 'Зуут', total: 100 }, { unit: 100, name: 'Зуут', target: 'Мянгат', total: 1000 }, { unit: 1000, name: 'Мянгат', target: 'Түмт', total: 10000 }];
     let stage = state.stage ?? 0; let selected = state.selected ?? null; let placed = new Set(state.placed || []); let dragToken = null;
     capture = () => ({ stage, selected, placed: [...placed] });
     const render = () => {
       review.replaceChildren();
       tiers.slice(0, stage).forEach(tier => review.append(el('p', `✓ ${10} × ${tier.unit} = ${tier.total} · ${tier.target}`, 'tag')));
-      if (stage === 3) { showQuestion(); return; }
+      if (stage === 3) { showSummary(); return; }
       work.replaceChildren(); const tier = tiers[stage];
       work.append(el('div', `Шат ${stage + 1}/3`, 'eyebrow'), el('h3', `${tier.name} нэгжүүдийг нэгтгэ`));
       const count = el('p', `${placed.size}/10 нэгж · ${placed.size * tier.unit} хүн (нэрлэсэн)`); work.append(count);
@@ -354,15 +353,12 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
         if (placed.size !== 10) { retry(`Одоогоор ${placed.size} нэгж байна. ${tier.target} бүрдүүлэхийн тулд арван ${tier.name.toLowerCase()} хэрэгтэй.`); return; }
         review.append(el('p', `✓ ${10} × ${tier.unit} = ${tier.total} · ${tier.target}`, 'tag'));
         if (stage < 2) { stage++; placed = new Set(); selected = null; render(); say('Зөв нэгтгэлээ. Одоо дараагийн шатлалыг өөрөө байгуулна уу.', true); work.querySelector('button')?.focus(); }
-        else { stage = 3; selected = null; render(); }
+        else { stage = 3; selected = null; render(); finish(completeMessage); }
       }, true); verify.dataset.verify = ''; work.append(verify);
-    };
-    const showQuestion = () => {
-          work.replaceChildren(el('h3', 'Гурван шатлал бүрдлээ'), el('p', 'Аравт → зуут → мянгат → түмт. Энэ бол нэрлэсэн хэмжээ; бодит бүрэлдэхүүн үргэлж яг ижил байгаагүй.'));
-          question(work, 'Энэ бүтцийн давуу тал ба хязгаарыг хэрхэн тайлбарлах вэ?', ['Тушаал дамжуулах, хамтрах чадвар нэмэгдсэн ч албадлага ба дайны хохирлыг арилгаагүй.', 'Бүх нэгж үргэлж яг нэрлэсэн тоотой, бүх хүн тэгш эрхтэй болсон.', 'Зөвхөн тоо бодох арга; захиргаанд нөлөөгүй.'], 0, 'Шатлал нь захирах холбоог бэхжүүлсэн. Үр ашигтай цэргийн хүч байлдан дагуулалтад ашиглагдаж, энгийн иргэдэд хохирол учруулсан.', () => finish('Бүтцийг өөрөө байгуулж, давуу тал ба хязгаарыг зөв тайлбарлалаа. Аравтын зарчим өмнөх нүүдэлчдэд ч байсан.'));
     };
     listen(work, 'keydown', event => { if (event.key === 'Escape') { selected = null; work.querySelectorAll('[aria-pressed]').forEach(node => node.setAttribute('aria-pressed', 'false')); say('Сонголтыг цуцаллаа.'); } });
     render();
+    if (stage === 3) finish(completeMessage);
   }
 
   function mountTrade() {
@@ -370,7 +366,7 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     const map = schematic(body, 'Баруун ← · Говь, тал, уулын гарц · → Зүүн');
     const stops = [
       { name: 'Умард Хятад', x: 80, y: 73, leg: 0, note: 'Гар урлалын бараа: торго, шаазан. Бүтээгдэхүүнээс гадна урлах туршлага дамжих боломжтой.' },
-      { name: 'Хархорум · Орхоны хөндий', x: 55, y: 28, leg: 2, note: 'Нийслэл, захиргаа, урчуудын харилцааны төв. 1220 оны өргөөний тухай уламжлал ба 1235 оноос хөгжсөн хотыг ялгана.' },
+      { name: 'Орхоны хөндий · өргөө', x: 55, y: 28, leg: 2, note: 'Чингис хааны өргөөний газар. 1220 оны өргөөний тухай уламжлал; захиргаа, урчууд, худалдааны харилцааны төв.' },
       { name: 'Төв Азийн баянбүрд', x: 20, y: 62, leg: 3, note: 'Ус, хангамж, хэлмэрч, худалдааны зуучлагч хэрэгтэй. Харилцаа нь бараа болон хүмүүсийн мэдлэгийг холбодог.' }
     ];
     let current = state.current ?? 0; let distance = state.distance ?? 0; let delivered = state.delivered || false;
@@ -405,16 +401,14 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     const showChallenge = () => {
         advance.disabled = true;
         panel(challenge, 'Замын хоёр тал', 'Зарим замын хамгаалалт худалдааг дэмжсэн ч бүх газар энх тайван тогтоогүй. Хорезмын хотууд сүйдэж, хүмүүс амь үрэгдэж, олзлогдон, зарим урчууд албадан шилжсэн. Соёлын солилцоо энэ хохирлыг зөвтгөхгүй.');
-        question(challenge, 'Баянбүрдийн урчууд даавууны шинэ хээ, нэхэх аргыг судлахыг хүсэв. Ямар бараа ба мэдлэгийн хослол тохирох вэ?', ['Торго + нэхэх, хээлэх арга туршлага', 'Шаазан + морь сэлгэх өртөөний эрх', 'Торго + бүх зам үргэлж аюулгүй гэсэн баталгаа'], 0, 'Торго нь даавуу; урлах арга нь хүмүүсээр дамжих мэдлэг. Бараа хүрсэн нь мэдлэг автоматаар дамжсан, эсвэл зам аюулгүй байсан гэсэн баталгаа биш.', () => {
-          question(challenge, 'Солилцооны үр нөлөөг хэрхэн үнэлэх вэ?', ['Зам урт байх тусам мэдлэг заавал ижил хэмжээгээр нэмэгдэнэ.', 'Бараа, мэдлэгийн солилцоог хүлээн зөвшөөрөхийн зэрэгцээ дайн, албадлагын хохирлыг тооцно.', 'Худалдаа өссөн тул хотуудын сүйрэл ач холбогдолгүй.'], 1, 'Зай бол газарзүйн хэмжүүр. Соёлын солилцоо ба хүний хохирлыг тусад нь баримтаар шинжилнэ.', () => finish('Ачааг гурван буудлаар дамжуулж, бараа ба мэдлэгийн ялгаа, солилцооны боломж ба хор уршгийг зөв тайлбарлалаа.'));
-        });
+        finish('Ачааг гурван буудлаар дамжуулж, бараа ба мэдлэгийн ялгаа, солилцооны боломж ба хор уршгийг зөв тайлбарлалаа.');
     };
     body.append(advance, challenge); update();
     if (delivered) showChallenge();
   }
 
   function mountTimeline() {
-    const selected = events.filter(event => [1180, 1204, 1206, 1220, 1224, 1227, 1229, 1235].includes(Number(event.year))).slice(0, 8);
+    const selected = events.filter(event => [1180, 1203, 1204, 1206, 1218, 1220, 1221, 1224, 1227].includes(Number(event.year))).slice(0, 8);
     const subset = selected.length >= 6 ? selected : events.slice(0, 8);
     const sorted = [...subset].sort((a, b) => Number(a.year) - Number(b.year));
     let initial = state.order ? state.order.map(id => events.find(event => event.title === id)) : shuffle(subset);
@@ -439,8 +433,8 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
         const card = panel(results, `${good ? 'Зөв байрлал' : 'Дахин байрлуулах'} · ${event.title}`, good ? `${event.displayYear ?? event.year}: ${event.text}` : `${event.displayYear ?? event.year} оны үйл явдал. Өмнөх ба дараах картын оныг харьцуул; эрт болсон нь дээр байрлана.`);
         source(card, event.source);
       });
-      if (correct === order.length && order.length >= 6) finish('Бүх үйл явдлыг зөв эрэмбэллээ. 1206 оны нэгдэл, 1220 оны өргөөний тухай уламжлал, 1235 оны хот байгуулалтыг ялгаарай. Есүнгэний харвааны ойролцоо он нь бичээсийг сийлсэн оноос тусдаа.');
-      else retry(`${correct}/${order.length} зөв байрлалтай. Доорх тайлбарыг ашиглан засаж, дахин шалгаарай. Худалдааны хямрал, дайн, хот байгуулалт нэгэн зэрэг болоогүй.`);
+      if (correct === order.length && order.length >= 6) finish('Бүх үйл явдлыг зөв эрэмбэллээ. 1206 оны нэгдэл, 1218–1221 оны Хорезмын аян, 1220 оны өргөөний газрын сонголт, 1227 онд Чингис хааны нас барсан үеийг ялгаарай.');
+      else retry(`${correct}/${order.length} зөв байрлалтай. Доорх тайлбарыг ашиглан засаж, дахин шалгаарай. Худалдааны хямрал, дайн, өргөөний газрын сонголт нэгэн зэрэг болоогүй.`);
     };
     body.append(button('Цагийн дарааллыг шалгах', check, true), results);
     if (checked) check();

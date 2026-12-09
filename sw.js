@@ -1,4 +1,4 @@
-const CACHE='monkh-khokh-tenger-v9';
+const CACHE='monkh-khokh-tenger-v10';
 const FILES=['./','./index.html','./lesson.html','./css/style.css','./js/main.js','./js/storage.js','./js/world.js','./js/navigation.js','./js/activities.js','./js/audio.js','./data/history.js','./data/learning.js','./assets/vendor/three.module.js','./assets/vendor/THREE-LICENSE.txt'];
 const urls=new Set(FILES.map(file=>new URL(file,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
