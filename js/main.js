@@ -10,7 +10,7 @@ let state=loaded.state,hasSave=loaded.hasSave,storageAvailable=!loaded.unavailab
 if(new URLSearchParams(location.search).get('debug')==='1')state.settings.fps=true;
 const lesson=()=>state.lessons[state.chapter];
 let benchmarkActive=false;
-let world=null,playing=false,modalOpen=false,cleanup=null,lastFocus=null,presentation=null,objectReturn=null,toastTimer=0,stage=0,chapterQuestion=0,chapterAnswers=0,wrongOnQuestion=false,lastHint=Date.now(),lastDistance=Infinity,lastSave=0,activityModule=null;
+let world=null,playing=false,modalOpen=false,cleanup=null,lastFocus=null,presentation=null,objectReturn=null,toastTimer=0,stage=0,chapterQuestion=0,chapterAnswers=0,lastHint=Date.now(),lastDistance=Infinity,lastSave=0,activityModule=null;
 const audio=new AudioManager();
 const stages=['Танилцах','Судлах','Оролцох','Учрыг ойлгох','Дүгнэх'];
 const stageIndex=()=>Math.min(stage,stages.length-1);

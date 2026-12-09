@@ -9,8 +9,8 @@ export const emptyLessons = () => Array.from({length:6}, lessonDefault);
 function validActivity(snapshot,type){
   if(!object(snapshot)||snapshot.version!==1||snapshot.type!==type||!object(snapshot.state)||!object(snapshot.questions)||!Array.isArray(snapshot.attempts))return false;
   for(const q of Object.values(snapshot.questions))if(!object(q)||!Array.isArray(q.order)||!q.order.length||q.order.some(i=>!integer(i,3))||!Array.isArray(q.attempts)||q.attempts.some(i=>!q.order.includes(i)))return false;
-  const s=snapshot.state,permutation=(list,allowed)=>Array.isArray(list)&&list.length===allowed.length&&ids(list,allowed).length===allowed.length;
-  if(type==='people')return Array.isArray(s.targets)&&s.targets.length===3&&s.targets.every(id=>people.some(p=>p.id===id))&&permutation(s.choices,s.targets)&&object(s.selections)&&object(s.invalid)&&object(s.opened);
+  const s=snapshot.state;
+  if(type==='people')return Array.isArray(s.targets)&&s.targets.length===3&&s.targets.every(id=>people.some(p=>p.id===id))&&object(s.opened);
   if(type==='assembly')return Array.isArray(s.heard)&&s.heard.every(i=>integer(i,2));
   if(type==='decimal')return integer(s.stage,3)&&Array.isArray(s.placed)&&s.placed.every(i=>integer(i,9))&&(s.selected===null||integer(s.selected,9));
   if(type==='trade')return integer(s.current,2)&&Number.isFinite(s.distance)&&['silk','porcelain'].includes(s.cargo);

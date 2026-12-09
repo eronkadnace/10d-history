@@ -78,7 +78,6 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
   root.append(body, feedback);
   container.append(root);
   const setMessage = (value, good) => { message = { message: value, good }; };
-  const retry = value => { if (!mounting) attempts.push({ state: clone(capture()), message: value }); say(value); };
   const say = (message, good = false) => {
     feedback.textContent = message;
     feedback.dataset.state = good ? 'success' : 'retry';
@@ -209,13 +208,11 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
   }
 
   function mountPeople() {
-    const targets = state.targets ? state.targets.map(id => people.find(person => person.id === id)) : shuffle(people).slice(0, 3);
-    const choices = state.choices ? state.choices.map(id => people.find(person => person.id === id)) : shuffle(targets);
-    const selections = state.selections || {};
-    const invalid = state.invalid || {};
+    const targets = state.targets ? state.targets.map(id => people.find(person => person.id === id)).filter(Boolean) : shuffle(people).slice(0, 3);
     const opened = state.opened || {};
-    capture = () => ({ targets: targets.map(p => p.id), choices: choices.map(p => p.id), selections, invalid, opened });
-    body.append(el('p', 'Санамсаргүй сонгосон гурван хүний эх сурвалжид өгүүлсэн үйл хэргийг тохируул. Танилцуулга болон эх сурвалжийн түлхүүрийг нээж болно.', 'muted'));
+    capture = () => ({ targets: targets.map(person => person.id), opened });
+    const completeMessage = 'Гурван хүний үйл хэрэг, албан үүрэг ба холбоог судлалаа. Төрийг хатад, жанжид, түшмэд зэрэг олон хүн бүтээсэн; чадварыг үнэлсэн нь угсааны бүх давуу эрх арилсан гэсэн үг биш.';
+    body.append(el('p', 'Санамсаргүй сонгосон гурван хүний намтар, үйл хэрэг ба эх сурвалжийг нээж уншаарай.', 'muted'));
     const profiles = el('div', null, 'grid'); body.append(profiles);
     targets.forEach(person => {
       const card = panel(profiles, person.name, person.office);
@@ -223,33 +220,24 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
       [['Аймаг / харьяалал', person.tribe], ['Гарал', person.origin], ['Үйл хэрэг', person.achievement], ['Холбоо', person.connection], ['Ач холбогдол', person.significance]].forEach(([key, value]) => details.append(el('p', `${key}: ${text(value)}`)));
       source(details, person.source); card.append(details);
       details.open = !!opened[person.id];
-      listen(details, 'toggle', () => { opened[person.id] = details.open; });
+      listen(details, 'toggle', () => {
+        opened[person.id] = details.open;
+        const read = targets.filter(target => opened[target.id]).length;
+        say(`${read}/${targets.length} хүний намтарыг нээлээ.`);
+        if (!mounting && !completed && read === targets.length) finish(completeMessage);
+      });
     });
-    const assignments = targets.map(person => {
-      const card = panel(body, 'Энэ үйл хэргийг хэнтэй холбох вэ?', person.achievement);
-      const label = el('label', 'Хүнийг сонгох'); const select = el('select');
-      const placeholder = el('option', 'Сонгоно уу'); placeholder.value = ''; select.append(placeholder);
-      choices.forEach(candidate => { const option = el('option', candidate.name); option.value = candidate.id; select.append(option); });
-      select.value = selections[person.id] || '';
-      if (person.id in invalid) select.setAttribute('aria-invalid', String(invalid[person.id]));
-      listen(select, 'change', () => { selections[person.id] = select.value; });
-      label.append(select); card.append(label); return { person, select };
-    });
-    body.append(button('Тохируулгыг шалгах', () => {
-      const wrong = assignments.filter(({ person, select }) => person.id !== select.value);
-      assignments.forEach(({ person, select }) => { invalid[person.id] = person.id !== select.value; select.setAttribute('aria-invalid', String(invalid[person.id])); });
-      if (wrong.length) { retry(`${assignments.length - wrong.length}/3 зөв. ${wrong.map(({ person }) => `«${person.achievement}» — албан үүрэг ба намтрын баримтыг дахин харьцуулаарай.`).join('\n')}`); return; }
-      finish('Гурван үйл хэргийг зөв холболоо. Төрийг хатад, жанжид, түшмэд зэрэг олон хүн бүтээсэн; чадварыг үнэлсэн нь угсааны бүх давуу эрх арилсан гэсэн үг биш.');
-    }, true));
+    body.append(button('Судалгааг дуусгах', () => finish(completeMessage), true));
+    if (targets.length && targets.every(person => opened[person.id])) finish(completeMessage);
   }
 
   function mountDecimal() {
     const comparison = el('div', null, 'grid'); body.append(comparison);
     panel(comparison, 'Өмнө · Аймгийн холбоо', 'Өөр өөр ноёнд чиглэсэн харьяалал, гэр бүлийн холбоо. Аймаг бүр өөрийн ашиг сонирхолтой байв.');
     panel(comparison, 'Дараа · Нийтлэг захиргаа', 'Өөр аймгийн хүмүүсийг шинэ нэгжид хуваарилснаар тушаал дамжуулах, хамтран хөдөлгөх боломж нэмэгдсэн. Хуучин холбоо бүр мөсөн арилсангүй.');
-    body.append(el('p', 'Арван нэгжийг зөв дараагийн шатлалд нэгтгэ. Эхний нэгжийг чирж тавих эсвэл сонгоод зөв савыг дар. Дараа нь үлдсэнийг нэг дор нэмж болно. Гарын Tab, Enter / зай товчийг ашиглана; Escape сонголтыг цуцална.', 'muted'));
+    body.append(el('p', 'Арван нэгжийг дараагийн шатлал руу нь нэгтгэ: нэгжийг чирж саванд тавих эсвэл сонгоод савыг дар. Буруу хариулт байхгүй — нэг шат ахих сав л ажиллана. Гарын Tab, Enter / зай, Escape сонголтыг цуцална.', 'muted'));
     const work = panel(body); const review = el('div'); body.append(review);
-    const completeMessage = 'Бүтцийг өөрөө байгуулж, гурван шатлалыг баталлаа. Тушаал дамжуулах, хамтрах чадвар нэмэгдсэн ч албадлага ба дайны хохирлыг арилгаагүй. Аравтын зарчим өмнөх нүүдэлчдэд ч байсан.';
+    const completeMessage = 'Бүтцийг өөрөө байгуулж, гурван шатлалыг бүрдүүллээ. Тушаал дамжуулах, хамтрах чадвар нэмэгдсэн ч албадлага ба дайны хохирлыг арилгаагүй. Аравтын зарчим өмнөх нүүдэлчдэд ч байсан.';
     const showSummary = () => {
       work.replaceChildren(
         el('h3', 'Гурван шатлал бүрдлээ'),
@@ -264,8 +252,16 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
       review.replaceChildren();
       tiers.slice(0, stage).forEach(tier => review.append(el('p', `✓ ${10} × ${tier.unit} = ${tier.total} · ${tier.target}`, 'tag')));
       if (stage === 3) { showSummary(); return; }
-      work.replaceChildren(); const tier = tiers[stage];
-      work.append(el('div', `Шат ${stage + 1}/3`, 'eyebrow'), el('h3', `${tier.name} нэгжүүдийг нэгтгэ`));
+      const tier = tiers[stage];
+      const place = () => {
+        if (selected === null || placed.has(selected)) { say('Эхлээд нэг нэгж сонгоорой.'); return; }
+        placed.add(selected); selected = null; dragToken = null;
+        render();
+        say(`${placed.size}/10 нэгж байрлалаа. ${placed.size} × ${tier.unit} = ${placed.size * tier.unit}.`, true);
+        (work.querySelector('.ha-tokens button:not(:disabled)') || work.querySelector('[data-advance]'))?.focus();
+      };
+      work.replaceChildren();
+      work.append(el('div', `Шат ${stage + 1}/3`, 'eyebrow'), el('h3', `${tier.name} нэгжүүдийг ${tier.target}-д нэгтгэ`));
       const count = el('p', `${placed.size}/10 нэгж · ${placed.size * tier.unit} хүн (нэрлэсэн)`); work.append(count);
       const tokens = el('div', null, 'ha-tokens'); work.append(tokens);
       const tokenButtons = [];
@@ -273,7 +269,7 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
         const token = button(`${i + 1} · ${tier.unit}`, () => {
           selected = selected === i ? null : i;
           tokenButtons.forEach((node, index) => node.setAttribute('aria-pressed', String(selected === index)));
-          say(selected === null ? 'Сонголтыг цуцаллаа.' : `${i + 1} дугаар ${tier.name.toLowerCase()} сонгогдлоо. Зөв савыг сонгоно уу.`);
+          say(selected === null ? 'Сонголтыг цуцаллаа.' : `${i + 1} дугаар ${tier.name.toLowerCase()} сонгогдлоо. ${tier.target} савыг дарна уу.`);
         });
         token.setAttribute('aria-label', `${i + 1} дугаар ${tier.name}, ${tier.unit} хүн${placed.has(i) ? ', байрлуулсан' : ''}`);
         token.setAttribute('aria-pressed', String(selected === i)); token.disabled = placed.has(i); token.draggable = !placed.has(i);
@@ -281,38 +277,28 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
         listen(token, 'dragend', () => { dragToken = null; });
         tokens.append(token); tokenButtons.push(token);
       }
-      const destinations = el('div', null, 'grid'); work.append(destinations);
-      tiers.forEach(destination => {
-        const place = () => {
-          if (selected === null || placed.has(selected)) { retry('Эхлээд байрлуулаагүй нэгжийг сонгоорой.'); return; }
-          if (destination.total !== tier.total) { retry(`${tier.unit}-ийн арван нэгж ${tier.total} болно. Нэг шат ахих савыг сонгоорой; энэ сав өөр хэмжээтэй.`); return; }
-          const last = selected; placed.add(selected); selected = null; dragToken = null;
-          render();
-          say(`${placed.size}/10 нэгж байрлалаа. ${placed.size} × ${tier.unit} = ${placed.size * tier.unit}.`, true);
-          const nextToken = work.querySelector('.ha-tokens button:not(:disabled)');
-          (nextToken || work.querySelector('[data-verify]'))?.focus();
-          return last;
-        };
-        const drop = button(`${destination.target} · ${destination.total}`, place); drop.classList.add('ha-drop');
-        listen(drop, 'dragover', event => { if (dragToken !== null) event.preventDefault(); });
-        listen(drop, 'drop', event => { event.preventDefault(); if (dragToken !== null) { selected = dragToken; place(); } });
-        destinations.append(drop);
-      });
+      const drop = button(`${tier.target} · ${tier.total}`, place); drop.classList.add('ha-drop');
+      listen(drop, 'dragover', event => { if (dragToken !== null) event.preventDefault(); });
+      listen(drop, 'drop', event => { event.preventDefault(); if (dragToken !== null) { selected = dragToken; place(); } });
+      work.append(drop);
       if (placed.size > 0 && placed.size < 10) {
         work.append(button('Үлдсэн нэгжүүдийг нэмэх', () => {
           for (let i = 0; i < 10; i++) placed.add(i);
           selected = null;
           render();
           say(`10/10 нэгж байрлалаа. 10 × ${tier.unit} = ${tier.total}.`, true);
-          work.querySelector('[data-verify]')?.focus();
+          work.querySelector('[data-advance]')?.focus();
         }));
       }
-      const verify = button('Бүтцийг батлах', () => {
-        if (placed.size !== 10) { retry(`Одоогоор ${placed.size} нэгж байна. ${tier.target} бүрдүүлэхийн тулд арван ${tier.name.toLowerCase()} хэрэгтэй.`); return; }
-        review.append(el('p', `✓ ${10} × ${tier.unit} = ${tier.total} · ${tier.target}`, 'tag'));
-        if (stage < 2) { stage++; placed = new Set(); selected = null; render(); say('Зөв нэгтгэлээ. Одоо дараагийн шатлалыг өөрөө байгуулна уу.', true); work.querySelector('button')?.focus(); }
-        else { stage = 3; selected = null; render(); finish(completeMessage); }
-      }, true); verify.dataset.verify = ''; work.append(verify);
+      const advance = button(stage === 2 ? 'Түмтийн шатлалыг бүрдүүлэх' : `${tier.target}-д шилжих`, () => {
+        for (let i = 0; i < 10; i++) placed.add(i);
+        stage++; placed = new Set(); selected = null;
+        const message = stage === 3 ? 'Гурван шатлал бүрдлээ.' : `${tier.name} → ${tier.target} нэгтгэлээ. Одоо дараагийн шатлалыг байгуулна уу.`;
+        render();
+        say(message, true);
+        if (stage === 3) finish(completeMessage);
+        work.querySelector('button')?.focus();
+      }, true); advance.dataset.advance = ''; work.append(advance);
     };
     listen(work, 'keydown', event => { if (event.key === 'Escape') { selected = null; work.querySelectorAll('[aria-pressed]').forEach(node => node.setAttribute('aria-pressed', 'false')); say('Сонголтыг цуцаллаа.'); } });
     render();
@@ -359,7 +345,7 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     const showChallenge = () => {
         advance.disabled = true;
         panel(challenge, 'Замын хоёр тал', 'Зарим замын хамгаалалт худалдааг дэмжсэн ч бүх газар энх тайван тогтоогүй. Хорезмын хотууд сүйдэж, хүмүүс амь үрэгдэж, олзлогдон, зарим урчууд албадан шилжсэн. Соёлын солилцоо энэ хохирлыг зөвтгөхгүй.');
-        finish('Ачааг гурван буудлаар дамжуулж, бараа ба мэдлэгийн ялгаа, солилцооны боломж ба хор уршгийг зөв тайлбарлалаа.');
+        finish('Ачааг гурван буудлаар дамжуулж, бараа ба мэдлэгийн ялгаа, солилцооны боломж ба хор уршгийг хамтатган судлалаа.');
     };
     body.append(advance, challenge); update();
     if (delivered) showChallenge();
