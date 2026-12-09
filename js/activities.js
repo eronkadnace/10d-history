@@ -123,45 +123,6 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
     parent.append(map);
     return map;
   };
-  // Native buttons are the keyboard/touch equivalent of every drag operation.
-  const reorder = (parent, initial, label, onChange) => {
-    let order = [...initial];
-    let dragging = null;
-    const list = el('ol', null, 'ha-list');
-    parent.append(list);
-    const move = (from, to, focus = false) => {
-      if (from < 0 || to < 0 || from >= order.length || to >= order.length || from === to) return;
-      const [item] = order.splice(from, 1); order.splice(to, 0, item);
-      draw(); onChange?.();
-      if (focus) list.children[to].focus();
-      say(`${label(item)} — ${to + 1} дугаар байрлалд шилжив.`);
-    };
-    const draw = () => {
-      list.replaceChildren();
-      order.forEach((item, index) => {
-        const row = el('li', null, 'ha-parchment'); row.draggable = true; row.tabIndex = 0;
-        row.setAttribute('aria-label', `${index + 1}. ${label(item)}. Дээш, доош сум ашиглан шилжүүлнэ.`);
-        row.append(el('h3', `${index + 1}. ${label(item)}`));
-        const controls = el('div', null, 'ha-row');
-        const up = button('↑ Дээш', () => move(index, index - 1, true));
-        const down = button('↓ Доош', () => move(index, index + 1, true));
-        up.disabled = index === 0; down.disabled = index === order.length - 1;
-        controls.append(up, down); row.append(controls);
-        listen(row, 'keydown', event => {
-          if (event.target !== row || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
-          event.preventDefault(); move(index, index + (event.key === 'ArrowUp' ? -1 : 1), true);
-        });
-        listen(row, 'dragstart', event => { dragging = index; event.dataTransfer?.setData('text/plain', String(index)); if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move'; });
-        listen(row, 'dragover', event => { if (dragging !== null) event.preventDefault(); });
-        listen(row, 'drop', event => { event.preventDefault(); if (dragging !== null) move(dragging, index, true); dragging = null; });
-        listen(row, 'dragend', () => { dragging = null; });
-        list.append(row);
-      });
-    };
-    draw();
-    return () => [...order];
-  };
-
   function mountMap() {
     let tribeId = state.tribe ?? null;
     let year = state.year ?? 1180;
@@ -227,27 +188,24 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
       ['Алба гүйцэтгэгчийн төлөөлөгч', 'Нийтлэг захиргаа, үүрэгтэй болсноор олон холбоог нэг улсад зохион байгуулна. Бүх зөрчил арилна гэсэн үг биш.']
     ];
     const heard = new Set(state.heard || []); const grid = el('div', null, 'grid'); body.append(grid);
+    const completeMessage = 'Хуралдайн зорилго, эрх мэдлийг хүлээн зөвшөөрөх үйл явц, нэгдлийн үр дүнг судлалаа. 1206 он бол Монголын төрийн нэгдлийн зааг; хожмын тэлэлтээс ялгаатай.';
     speakers.forEach(([name, speech], i) => {
       const card = panel(grid, name); const quote = el('p', 'Төлөөлөгчийн байр суурийг сонсоорой.', 'muted');
       if (heard.has(i)) quote.textContent = `Сэргээн төсөөлсөн үг: «${speech}»`;
-      card.append(button('Үгийг сонсох / унших', () => { heard.add(i); quote.textContent = `Сэргээн төсөөлсөн үг: «${speech}»`; say(`${heard.size}/3 төлөөлөгчийн байр суурийг уншлаа.`); }), quote);
+      card.append(button('Үгийг сонсох / унших', () => {
+        heard.add(i); quote.textContent = `Сэргээн төсөөлсөн үг: «${speech}»`; say(`${heard.size}/3 төлөөлөгчийн байр суурийг уншлаа.`);
+        if (!mounting && !completed && heard.size === speakers.length) finish(completeMessage);
+      }), quote);
     });
-    body.append(el('p', 'Учир шалтгааны сургалтын дарааллыг байгуул: картуудыг чирэх, сум товч эсвэл гарын ↑ ↓ сум ашиглана. Энэ нь хуралдайн бодит хэлэлцэх хэргийн хуулбар биш.'));
-    const steps = ['Зорилго: нийтлэг хамгаалалт, дэг', 'Хүлээн зөвшөөрөл: манлайллыг бататгах', 'Нэгдэл: нийтлэг захиргаа байгуулах'];
-    let confirmed = state.confirmed || false;
-    const getOrder = reorder(body, state.order || [2, 0, 1], i => steps[i], () => { if (confirmed) { confirmation.replaceChildren(); confirmed = false; } });
-    const confirmation = el('div');
-    capture = () => ({ heard: [...heard], order: getOrder(), confirmed });
-    const check = () => {
-      if (heard.size < 3) { retry('Гурван өөр байр суурийг эхлээд уншиж, зорилго ба үр дагаврыг харьцуулаарай.'); return; }
-      if (!getOrder().every((value, i) => value === i)) { retry('Эхлээд яагаад хамтрах хэрэгтэйг тогтооно. Дараа нь манлайллыг хүлээн зөвшөөрч, нийтлэг захиргааг бэхжүүлнэ. Дахин эрэмбэлээрэй.'); return; }
-      if (confirmed) return;
-      confirmed = true;
-      confirmation.replaceChildren(el('p', 'Зорилго → хүлээн зөвшөөрөл → нэгдэл. 1206 он бол Монголын төрийн нэгдлийн зааг; хожмын тэлэлтээс ялгаатай.', 'muted'));
-      finish('Хуралдайн зорилго, эрх мэдлийг хүлээн зөвшөөрөх үйл явц, нэгдлийн үр дүнг зөв холболоо.');
-    };
-    body.append(button('Дарааллыг шалгах', check, true), confirmation);
-    if (confirmed) { confirmed = false; check(); }
+    capture = () => ({ heard: [...heard] });
+    const chain = panel(body, 'Учир шалтгааны дараалал', 'Энэ бол сургалтын тайлбар; 1206 оны хуралдайн бодит хэлэлцүүлгийн хуулбар биш.');
+    [
+      ['Зорилго', 'Нийтлэг хамгаалалт, дэг — довтолгооны үед өрх бүр дангаараа тэсвэрлэх боломжгүй байсныг тодорхойлсон алхам.'],
+      ['Хүлээн зөвшөөрөл', 'Манлайллыг бататгах — энэ нь өнөөгийн бүх нийтийн сонгууль биш, харин нэгдлийг албан ёсоор хүлээн зөвшөөрсөн үйл явц.'],
+      ['Нэгдэл', 'Нийтлэг захиргаа байгуулах — олон тусдаа холбоог нэг удирдлагад зохион байгуулсан. Бүх зөрчил арилсан гэсэн үг биш.']
+    ].forEach(([title, note], i) => chain.append(el('p', `${i + 1}. ${title} — ${note}`)));
+    body.append(button('Судалгааг дуусгах', () => finish(completeMessage), true));
+    if (heard.size === speakers.length) finish(completeMessage);
   }
 
   function mountPeople() {
@@ -408,36 +366,26 @@ export function mountActivity(container, type, { onComplete = () => {}, onInspec
   }
 
   function mountTimeline() {
-    const selected = events.filter(event => [1180, 1203, 1204, 1206, 1218, 1220, 1221, 1224, 1227].includes(Number(event.year))).slice(0, 8);
-    const subset = selected.length >= 6 ? selected : events.slice(0, 8);
-    const sorted = [...subset].sort((a, b) => Number(a.year) - Number(b.year));
-    let initial = state.order ? state.order.map(id => events.find(event => event.title === id)) : shuffle(subset);
-    if (!state.order && initial.every((item, index) => item === sorted[index])) initial.reverse();
-    let checked = state.checked || false;
+    const years = [1180, 1203, 1204, 1206, 1218, 1220, 1221, 1227];
+    const chosen = years.map(year => events.find(event => Number(event.year) === year)).filter(Boolean);
+    const fallback = [...events].sort((a, b) => Number(a.year) - Number(b.year)).slice(0, 8);
+    const sorted = (chosen.length >= 6 ? chosen : fallback).sort((a, b) => Number(a.year) - Number(b.year));
     let opened = state.opened || false;
-    body.append(el('p', 'Хуйлмал картуудыг эртээс хожуу руу эрэмбэл. Чирэх, Дээш / Доош товч, эсвэл карт дээр гарын ↑ ↓ сум ашиглана. Баримтын огноог судлахад нээж болно.', 'muted'));
-    const references = el('details'); references.append(el('summary', 'Огноо ба эх сурвалжийг судлах'));
-    sorted.forEach(event => { const card = panel(references, `${event.displayYear ?? event.year} · ${event.title}`, event.text); source(card, event.source); });
-    body.append(references);
-    const results = el('div');
-    const getOrder = reorder(body, initial, event => event.title, () => { checked = false; results.replaceChildren(); });
-    capture = () => ({ order: getOrder().map(event => event.title), checked, opened });
+    capture = () => ({ opened });
+    body.append(el('p', 'Доорх үйл явдлыг он цагийн дарааллаар нь уншаарай. «орчим», «уламжлалт огноо» гэж тэмдэглэсэн онууд нь тогтоогдоогүй, зөвхөн төлөөлөх утга.', 'muted'));
+    const list = el('ol', null, 'ha-list'); body.append(list);
+    sorted.forEach((event, index) => {
+      const card = el('li', null, 'ha-parchment');
+      card.append(el('h3', `${index + 1}. ${event.displayYear ?? event.year} · ${event.title}`), el('p', event.text));
+      source(card, event.source);
+      list.append(card);
+    });
+    const references = el('details');
+    references.append(el('summary', 'Огноо ба эх сурвалжийг судлах'), el('p', '1206 оны нэгдэл, 1218–1221 оны Хорезмын аян, 1220 оны өргөөний газрын сонголт, 1227 онд Чингис хааны нас барсан үе — өөр өөр цаг үе. Худалдааны хямрал, дайн, өргөөний газрын сонголт нэгэн зэрэг болоогүй.'));
     references.open = opened;
     listen(references, 'toggle', () => { opened = references.open; });
-    const check = () => {
-      checked = true;
-      results.replaceChildren(); const order = getOrder(); let correct = 0;
-      order.forEach((event, index) => {
-        const good = Number(event.year) === Number(sorted[index].year);
-        if (good) correct++;
-        const card = panel(results, `${good ? 'Зөв байрлал' : 'Дахин байрлуулах'} · ${event.title}`, good ? `${event.displayYear ?? event.year}: ${event.text}` : `${event.displayYear ?? event.year} оны үйл явдал. Өмнөх ба дараах картын оныг харьцуул; эрт болсон нь дээр байрлана.`);
-        source(card, event.source);
-      });
-      if (correct === order.length && order.length >= 6) finish('Бүх үйл явдлыг зөв эрэмбэллээ. 1206 оны нэгдэл, 1218–1221 оны Хорезмын аян, 1220 оны өргөөний газрын сонголт, 1227 онд Чингис хааны нас барсан үеийг ялгаарай.');
-      else retry(`${correct}/${order.length} зөв байрлалтай. Доорх тайлбарыг ашиглан засаж, дахин шалгаарай. Худалдааны хямрал, дайн, өргөөний газрын сонголт нэгэн зэрэг болоогүй.`);
-    };
-    body.append(button('Цагийн дарааллыг шалгах', check, true), results);
-    if (checked) check();
+    body.append(references);
+    body.append(button('Судалгааг дуусгах', () => finish('Чингис хааны амьдралын үе шатуудыг он цагийн дарааллаар судаллаа. Тэмдэглэгээгүй он нь батлагдсан, «орчим» гэсэн нь төлөөлөх утга гэдгийг ялгаж санаарай.'), true));
   }
 
   const mounts = { map: mountMap, assembly: mountAssembly, people: mountPeople, decimal: mountDecimal, trade: mountTrade, timeline: mountTimeline };

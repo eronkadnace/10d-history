@@ -1,4 +1,4 @@
-import {questions, people, exhibits, facts, events, chapters} from '../data/history.js';
+import {questions, people, exhibits, facts, chapters} from '../data/history.js';
 export const SAVE_KEY = 'monkh-khokh-tenger-v1';
 export const SAVE_VERSION = 2;
 const integer = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
@@ -11,10 +11,10 @@ function validActivity(snapshot,type){
   for(const q of Object.values(snapshot.questions))if(!object(q)||!Array.isArray(q.order)||!q.order.length||q.order.some(i=>!integer(i,3))||!Array.isArray(q.attempts)||q.attempts.some(i=>!q.order.includes(i)))return false;
   const s=snapshot.state,permutation=(list,allowed)=>Array.isArray(list)&&list.length===allowed.length&&ids(list,allowed).length===allowed.length;
   if(type==='people')return Array.isArray(s.targets)&&s.targets.length===3&&s.targets.every(id=>people.some(p=>p.id===id))&&permutation(s.choices,s.targets)&&object(s.selections)&&object(s.invalid)&&object(s.opened);
-  if(type==='assembly')return Array.isArray(s.heard)&&s.heard.every(i=>integer(i,2))&&permutation(s.order,[0,1,2]);
+  if(type==='assembly')return Array.isArray(s.heard)&&s.heard.every(i=>integer(i,2));
   if(type==='decimal')return integer(s.stage,3)&&Array.isArray(s.placed)&&s.placed.every(i=>integer(i,9))&&(s.selected===null||integer(s.selected,9));
   if(type==='trade')return integer(s.current,2)&&Number.isFinite(s.distance)&&['silk','porcelain'].includes(s.cargo);
-  if(type==='timeline')return Array.isArray(s.order)&&s.order.length===8&&new Set(s.order).size===8&&s.order.every(t=>events.some(e=>e.title===t));
+  if(type==='timeline')return typeof s.opened==='boolean';
   return type==='map'&&Number.isInteger(s.year)&&s.year>=1180&&s.year<=1206;
 }
 export function normalizeSave(raw, defaults) {
