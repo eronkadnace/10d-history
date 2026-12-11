@@ -1,10 +1,10 @@
-import {questions, people, exhibits, facts, chapters} from '../data/history.js';
+import {people, exhibits, facts, chapters} from '../data/history.js';
 export const SAVE_KEY = 'monkh-khokh-tenger-v1';
 export const SAVE_VERSION = 2;
 const integer = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
 const ids = (value, allowed) => [...new Set(Array.isArray(value) ? value.filter(id => allowed.includes(id)) : [])];
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
-const lessonDefault = () => ({stage:0,question:0,answers:0,activity:null});
+const lessonDefault = () => ({stage:0,activity:null});
 export const emptyLessons = () => Array.from({length:6}, lessonDefault);
 function validActivity(snapshot,type){
   if(!object(snapshot)||snapshot.version!==1||snapshot.type!==type||!object(snapshot.state)||!object(snapshot.questions)||!Array.isArray(snapshot.attempts))return false;
@@ -28,8 +28,6 @@ export function normalizeSave(raw, defaults) {
   result.collected = ids(raw.collected,exhibits.map(x=>x.id));
   result.studied = ids(raw.studied,people.map(x=>x.id));
   result.sourceReads = ids(raw.sourceReads,raw.sourceReads?.filter?.(x=>typeof x==='string')??[]);
-  result.mistakes = ids(raw.mistakes,questions.map((_,i)=>i));
-  result.revised = ids(raw.revised,questions.map((_,i)=>i));
   if (object(raw.position) && Number.isFinite(raw.position.x) && Number.isFinite(raw.position.z)) {
     result.position={x:raw.position.x,z:raw.position.z,discovered:result.discovered};
     if(integer(raw.position.objective,6)) result.position.objective=raw.position.objective;
@@ -45,17 +43,9 @@ export function normalizeSave(raw, defaults) {
   result.lessons=emptyLessons().map((base,i)=>{
     const old=raw.lessons?.[i];if(!object(old))return base;
     if(old.activity!=null&&!validActivity(old.activity,chapters[i].activity))throw new Error('Unsupported save');
-    const count=questions.filter(q=>q.chapter===i).length;
-    return {...base,stage:integer(old.stage,5)?old.stage:0,question:integer(old.question,count+2)?old.question:0,answers:integer(old.answers,2)?old.answers:0,activity:object(old.activity)&&old.activity.version===1?old.activity:null};
+    return {...base,stage:integer(old.stage,5)?old.stage:0,activity:object(old.activity)&&old.activity.version===1?old.activity:null};
   });
-  if (object(raw.exam) && raw.exam.mode==='final' && Array.isArray(raw.exam.items) && raw.exam.items.length<=30 && raw.exam.items.length>0) {
-    const valid=raw.exam.items.every(item=>object(item)&&integer(item.question,questions.length-1)&&Array.isArray(item.order)&&item.order.length===4&&ids(item.order,[0,1,2,3]).length===4&&Array.isArray(item.attempts)&&item.attempts.every(a=>integer(a,3)));
-    const unique=new Set(raw.exam.items.map(item=>item.question)).size===raw.exam.items.length;
-    if(valid&&unique&&integer(raw.exam.index,raw.exam.items.length-1))result.exam={mode:raw.exam.mode,index:raw.exam.index,items:raw.exam.items.map(item=>({question:item.question,order:item.order,attempts:item.attempts,solved:item.attempts.at(-1)===questions[item.question].answer}))};
-  }
-  if(object(raw.assessment)&&integer(raw.assessment.correct,30)&&integer(raw.assessment.total,30)&&raw.assessment.total>0&&raw.assessment.correct<=raw.assessment.total)result.assessment={correct:raw.assessment.correct,total:raw.assessment.total,score:Math.round(raw.assessment.correct/raw.assessment.total*100),title:typeof raw.assessment.title==='string'?raw.assessment.title:'Суралцагч',date:typeof raw.assessment.date==='string'?raw.assessment.date:''};
-  if(result.assessment&&Array.isArray(raw.assessment.topics))result.assessment.topics=raw.assessment.topics.filter(t=>object(t)&&integer(t.chapter,5)&&integer(t.total,5)&&integer(t.correct,t.total)).map(t=>({chapter:t.chapter,total:t.total,correct:t.correct}));
-  result.resumeView=['chapter','exam'].includes(raw.resumeView)?raw.resumeView:null;
+  result.resumeView=raw.resumeView==='chapter'?'chapter':null;
   if(object(raw.tutorial))result.tutorial={completed:raw.tutorial.completed===true,skipped:raw.tutorial.skipped===true,step:integer(raw.tutorial.step,6)?raw.tutorial.step:0};
   return result;
 }
