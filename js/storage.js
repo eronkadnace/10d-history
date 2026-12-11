@@ -4,7 +4,7 @@ export const SAVE_VERSION = 2;
 const integer = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
 const ids = (value, allowed) => [...new Set(Array.isArray(value) ? value.filter(id => allowed.includes(id)) : [])];
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
-const lessonDefault = () => ({stage:0,question:0,answers:0,attempts:[],solved:false,activity:null,order:null,reasoning:{evidence:[],conclusions:[],reflection:'',revealed:false}});
+const lessonDefault = () => ({stage:0,question:0,answers:0,activity:null});
 export const emptyLessons = () => Array.from({length:6}, lessonDefault);
 function validActivity(snapshot,type){
   if(!object(snapshot)||snapshot.version!==1||snapshot.type!==type||!object(snapshot.state)||!object(snapshot.questions)||!Array.isArray(snapshot.attempts))return false;
@@ -46,12 +46,9 @@ export function normalizeSave(raw, defaults) {
     const old=raw.lessons?.[i];if(!object(old))return base;
     if(old.activity!=null&&!validActivity(old.activity,chapters[i].activity))throw new Error('Unsupported save');
     const count=questions.filter(q=>q.chapter===i).length;
-    const reasoning=object(old.reasoning)?old.reasoning:{};
-    base.reasoning={evidence:Array.isArray(reasoning.evidence)?reasoning.evidence.filter(a=>integer(a,2)):[],conclusions:Array.isArray(reasoning.conclusions)?reasoning.conclusions.filter(a=>integer(a,2)):[],reflection:typeof reasoning.reflection==='string'?reasoning.reflection.slice(0,2000):'',revealed:reasoning.revealed===true};
-    base.order=Array.isArray(old.order)&&old.order.length===4&&ids(old.order,[0,1,2,3]).length===4?old.order:null;
-    return {...base,stage:integer(old.stage,5)?old.stage:0,question:integer(old.question,count+2)?old.question:0,answers:integer(old.answers,2)?old.answers:0,attempts:Array.isArray(old.attempts)?old.attempts.filter(a=>integer(a,3)):[],solved:old.solved===true,activity:object(old.activity)&&old.activity.version===1?old.activity:null};
+    return {...base,stage:integer(old.stage,5)?old.stage:0,question:integer(old.question,count+2)?old.question:0,answers:integer(old.answers,2)?old.answers:0,activity:object(old.activity)&&old.activity.version===1?old.activity:null};
   });
-  if (object(raw.exam) && ['final','review'].includes(raw.exam.mode) && Array.isArray(raw.exam.items) && raw.exam.items.length<=30 && raw.exam.items.length>0) {
+  if (object(raw.exam) && raw.exam.mode==='final' && Array.isArray(raw.exam.items) && raw.exam.items.length<=30 && raw.exam.items.length>0) {
     const valid=raw.exam.items.every(item=>object(item)&&integer(item.question,questions.length-1)&&Array.isArray(item.order)&&item.order.length===4&&ids(item.order,[0,1,2,3]).length===4&&Array.isArray(item.attempts)&&item.attempts.every(a=>integer(a,3)));
     const unique=new Set(raw.exam.items.map(item=>item.question)).size===raw.exam.items.length;
     if(valid&&unique&&integer(raw.exam.index,raw.exam.items.length-1))result.exam={mode:raw.exam.mode,index:raw.exam.index,items:raw.exam.items.map(item=>({question:item.question,order:item.order,attempts:item.attempts,solved:item.attempts.at(-1)===questions[item.question].answer}))};
